@@ -12,11 +12,11 @@ Archived software (**v1.2.6**): [10.5281/zenodo.23817796](https://doi.org/10.528
   <img src="docs/image/ReadMe/framework_r2_0.png" alt="UTDF2GMNS Framework" width="92%">
 </p>
 
-[**Introduction**](#introduction) Â·
-[**Required Input Data**](#required-input-data) Â·
-[**Installation**](#installation) Â·
-[**Quick Python Example**](#quick-python-example) Â·
-[**Call for Contributions**](#call-for-contributions) Â·
+[**Introduction**](#introduction)
+[**Required Input Data**](#required-input-data)
+[**Installation**](#installation)
+[**Quick Python Example**](#quick-python-example)
+[**Call for Contributions**](#call-for-contributions)
 [**How to Cite**](#how-to-cite)
 
 </div>
