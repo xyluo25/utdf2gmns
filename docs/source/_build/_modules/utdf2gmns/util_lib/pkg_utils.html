@@ -9,12 +9,13 @@
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=129f90fb" />
 
   
     <link rel="shortcut icon" href="../../../_static/utdf2gmns.ico"/>
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=6f037312"></script>
+      <script src="../../../_static/documentation_options.js?v=010db75e"></script>
       <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -44,22 +45,24 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">utdf2gmns Navigation</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../../pages/_installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/_read_utdf.html">Read UTDF Format Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/_geocoding_intersection.html">Geocoding Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/_signal_conversion.html">Signal Conversation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/_utdf2gmns.html">UTDF To GMNS Format</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/_gmns2sumo.html">GMNS To SUMO Format</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/_sigma_x.html">Sigma-x Engine Visualize Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/api_reference.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/_read_utdf.html">Prepare a UTDF file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/_geocoding_intersection.html">Geocode intersections</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Conversion</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/_utdf2gmns.html">GMNS export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/_gmns2sumo.html">SUMO export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/_signal_conversion.html">Signal conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/_sigma_x.html">Sigma-X visualization</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../pages/support.html">Citation and support</a></li>
 </ul>
 
         </div>
@@ -127,42 +130,120 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">point_on_line</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">distance</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Calculate the (x, y) coordinates on the line from (x1, y1) to (x2, y2)</span>
-<span class="sd">    at a given distance from the starting point (x1, y1).</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">point_coord_on_line_2dim</span><span class="p">(</span><span class="n">x1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Given a starting point (x1, y1) and an ending point (x2, y2) in 2D space,</span>
+<span class="sd">    return the coordinates of the point at a given distance from the starting point.</span>
 
-<span class="sd">    Parameters:</span>
-<span class="sd">        x1, y1 : float</span>
-<span class="sd">            Coordinates of the starting point.</span>
-<span class="sd">        x2, y2 : float</span>
-<span class="sd">            Coordinates of the ending point.</span>
-<span class="sd">        distance : float</span>
-<span class="sd">            The distance from the starting point at which to find the point.</span>
+<span class="sd">    Args:</span>
+<span class="sd">        x1 (float): x-coordinate of the starting point.</span>
+<span class="sd">        y1 (float): y-coordinate of the starting point.</span>
+<span class="sd">        x2 (float): x-coordinate of the ending point.</span>
+<span class="sd">        y2 (float): y-coordinate of the ending point.</span>
+<span class="sd">        distance (float): The distance from the starting point.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        (x, y) : tuple of floats</span>
-<span class="sd">            The coordinates of the point along the line.</span>
+<span class="sd">        tuple: A tuple containing the x and y coordinates of the point at the given distance.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Calculate the difference in coordinates</span>
     <span class="n">dx</span> <span class="o">=</span> <span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span>
     <span class="n">dy</span> <span class="o">=</span> <span class="n">y2</span> <span class="o">-</span> <span class="n">y1</span>
-
-    <span class="c1"># Calculate the total length of the line segment</span>
-    <span class="n">line_length</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">dy</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-
-    <span class="c1"># If the points are identical, return the starting point</span>
-    <span class="k">if</span> <span class="n">line_length</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">length</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">dy</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">length</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span>
-
-    <span class="c1"># Determine the ratio of the given distance to the total length</span>
-    <span class="n">ratio</span> <span class="o">=</span> <span class="n">distance</span> <span class="o">/</span> <span class="n">line_length</span>
-
-    <span class="c1"># Calculate the new coordinates using the ratio</span>
+    <span class="n">ratio</span> <span class="o">=</span> <span class="n">distance</span> <span class="o">/</span> <span class="n">length</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">ratio</span> <span class="o">*</span> <span class="n">dx</span>
     <span class="n">y</span> <span class="o">=</span> <span class="n">y1</span> <span class="o">+</span> <span class="n">ratio</span> <span class="o">*</span> <span class="n">dy</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span>
+
+<span class="c1"># Preserve the original helper name for existing callers.</span>
+<span class="n">point_on_line</span> <span class="o">=</span> <span class="n">point_coord_on_line_2dim</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">point_coord_on_line_lonlat</span><span class="p">(</span><span class="n">lon1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lat1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lon2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lat2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Given a start point (lon1, lat1) and end point (lon2, lat2),</span>
+<span class="sd">    return the longitude/latitude of the point at `distance` meters</span>
+<span class="sd">    from the start, following the great circle path.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        lon1 (float): Longitude of the starting point in degrees.</span>
+<span class="sd">        lat1 (float): Latitude of the starting point in degrees.</span>
+<span class="sd">        lon2 (float): Longitude of the ending point in degrees.</span>
+<span class="sd">        lat2 (float): Latitude of the ending point in degrees.</span>
+<span class="sd">        distance (float): Distance from the start point, in meters.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        (lon, lat): Tuple of longitude and latitude in degrees.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Convert to radians</span>
+    <span class="n">φ1</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lat1</span><span class="p">)</span>
+    <span class="n">λ1</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lon1</span><span class="p">)</span>
+    <span class="n">φ2</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lat2</span><span class="p">)</span>
+    <span class="n">λ2</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lon2</span><span class="p">)</span>
+
+    <span class="c1"># Earth radius (mean)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="mf">6_371_000.0</span>
+
+    <span class="c1"># Compute the great-circle distance between start and end</span>
+    <span class="n">Δφ</span> <span class="o">=</span> <span class="n">φ2</span> <span class="o">-</span> <span class="n">φ1</span>
+    <span class="n">Δλ</span> <span class="o">=</span> <span class="n">λ2</span> <span class="o">-</span> <span class="n">λ1</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">Δφ</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">φ1</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">φ2</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">Δλ</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">sig</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">distance</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="c1"># coincident points or zero distance</span>
+        <span class="k">return</span> <span class="n">lon1</span><span class="p">,</span> <span class="n">lat1</span>
+
+    <span class="c1"># Initial bearing from point 1 to point 2</span>
+    <span class="n">θ</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span>
+        <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">Δλ</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">φ2</span><span class="p">),</span>
+        <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">φ1</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">φ2</span><span class="p">)</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">φ1</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">φ2</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">Δλ</span><span class="p">))</span>
+
+    <span class="c1"># Angular distance along the great circle</span>
+    <span class="n">δ</span> <span class="o">=</span> <span class="n">distance</span> <span class="o">/</span> <span class="n">R</span>
+
+    <span class="c1"># Compute the new point</span>
+    <span class="n">φ3</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">asin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">φ1</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">δ</span><span class="p">)</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">φ1</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">δ</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">θ</span><span class="p">))</span>
+    <span class="n">λ3</span> <span class="o">=</span> <span class="n">λ1</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">θ</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">δ</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">φ1</span><span class="p">),</span>
+                         <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">δ</span><span class="p">)</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">φ1</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">φ3</span><span class="p">))</span>
+
+    <span class="c1"># Normalize lon to −180…+180°</span>
+    <span class="n">lon3</span> <span class="o">=</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">λ3</span><span class="p">)</span> <span class="o">+</span> <span class="mi">540</span><span class="p">)</span> <span class="o">%</span> <span class="mi">360</span> <span class="o">-</span> <span class="mi">180</span>
+    <span class="n">lat3</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">φ3</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="n">lon3</span><span class="p">,</span> <span class="n">lat3</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">distance_on_line_lonlat</span><span class="p">(</span><span class="n">lon1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lat1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lon2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lat2</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Given a start point (lon1, lat1) and end point (lon2, lat2),</span>
+<span class="sd">    return the total distance between the two points in meters.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        lon1 (float): Longitude of the starting point in degrees.</span>
+<span class="sd">        lat1 (float): Latitude of the starting point in degrees.</span>
+<span class="sd">        lon2 (float): Longitude of the ending point in degrees.</span>
+<span class="sd">        lat2 (float): Latitude of the ending point in degrees.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        float: Distance in meters between the two longitude/latitude points.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Convert to radians</span>
+    <span class="n">φ1</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lat1</span><span class="p">)</span>
+    <span class="n">λ1</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lon1</span><span class="p">)</span>
+    <span class="n">φ2</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lat2</span><span class="p">)</span>
+    <span class="n">λ2</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">lon2</span><span class="p">)</span>
+
+    <span class="c1"># Earth radius (mean)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="mf">6_371_000.0</span>
+
+    <span class="c1"># Compute the great-circle distance between start and end</span>
+    <span class="n">Δφ</span> <span class="o">=</span> <span class="n">φ2</span> <span class="o">-</span> <span class="n">φ1</span>
+    <span class="n">Δλ</span> <span class="o">=</span> <span class="n">λ2</span> <span class="o">-</span> <span class="n">λ1</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">Δφ</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">φ1</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">φ2</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">Δλ</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+    <span class="n">sig</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="p">))</span>
+
+    <span class="k">return</span> <span class="n">R</span> <span class="o">*</span> <span class="n">sig</span>
 
 
 <div class="viewcode-block" id="time_unit_converter">

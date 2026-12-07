@@ -293,7 +293,11 @@ class UTDF2GMNS:
 
     @pf.func_running_time
     def utdf_to_gmns_signal_ints(self, *, output_dir: str = "") -> bool:
-        """ Empower Sigma-X engine to generate each signal intersection with visualization  """
+        """Generate Sigma-X visualizations of signalized intersections.
+
+        This workflow requires the ``sigma-x`` extra and desktop Microsoft
+        Excel on Windows or macOS.
+        """
 
         print("\nRunning Sigma-X engine... \n")
         # print out approximate time for processing
@@ -308,22 +312,16 @@ class UTDF2GMNS:
         )
 
     def utdf_to_gmns(self, *, output_dir: str = "", incl_utdf: bool = True, is_link_polygon: bool = False) -> bool:
-        """Convert UTDF data to GMNS data and save to the output directory
+        """Export a geocoded UTDF network and its signals as GMNS CSVs.
 
         Args:
-            output_dir (str): output directory, defaults to ``utdf_to_gmns`` beside the UTDF file.
-            incl_utdf (bool): whether to save the UTDF data to the output directory, defaults to True.
-            is_link_polygon (bool): retained for API compatibility. GMNS export
-                now writes directed link centerlines so turn-bay links remain
-                consistent with the SUMO network.
+            output_dir (str): Directory for the CSVs. Defaults to ``utdf_to_gmns`` beside the UTDF file.
+            incl_utdf (bool): Include the six parsed source UTDF tables. Defaults to True.
+            is_link_polygon (bool): Retained for API compatibility. The CSV writer uses link and lane polygons.
 
         Note:
-            - the UTDF data includes Nodes, Networks, Timeplans, Links, Lanes, and Phases.
-            - The GMNS export includes the network CSVs and the six GMNS signal tables.
-            - ``signals.json`` and ``signal.json`` contain the same per-node signal data.
-
-        Raises:
-            FileNotFoundError: Output directory not found!
+            Call ``geocode_utdf_intersections()`` before exporting. The export
+            includes four network tables and six signal tables.
 
         Returns:
             bool: whether the conversion is successful.
@@ -392,8 +390,7 @@ class UTDF2GMNS:
         """Convert UTDF to SUMO and save networks to the output directory
 
         Args:
-            output_dir (str): the output directory for the generated sumo files.
-                Defaults to "". If not provided, the output directory is the same as the UTDF file.
+            output_dir (str): Directory for the SUMO files. Defaults to ``utdf_to_sumo`` beside the UTDF file.
 
             sim_name (str): name the generated sumo files. Defaults to "".
                 If not provided, the name is "utdf_to_sumo".
@@ -407,8 +404,7 @@ class UTDF2GMNS:
             remove_loop_detectors (bool): whether to skip loop detector generation.
                 Defaults to True.
 
-            sim_start_time (int): the start time of the simulation in seconds.
-                The program will extract start time from UTDF file, if not provided, will use the default value of 0.
+            sim_start_time (int): Start time in seconds when the UTDF has no scenario time. Defaults to 0.
 
             sim_duration (int): the duration of the simulation in seconds.
                 Defaults to 3600 seconds (1 hour).

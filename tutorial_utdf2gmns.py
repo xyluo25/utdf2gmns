@@ -10,20 +10,22 @@ import utdf2gmns as ug
 
 if __name__ == "__main__":
 
-    region_name = " bullhead, AZ"
+    region_name = "bullhead, AZ"
     path_utdf = "datasets/data_bullhead_seg4/UTDF.csv"
 
     # Step 1: Initialize the UTDF2GMNS
     net = ug.UTDF2GMNS(utdf_filename=path_utdf, region_name=region_name, verbose=False)
 
     # Step 2: Geocode intersections from one known intersection coordinate.
+    net.geocode_utdf_intersections()
+
+    # If you want to geocode intersections from a single known intersection coordinate, you can use the following code:
     # single_coord = {
     #     "INTID": "39",
     #     "x_coord": -114.59807666698381,
     #     "y_coord": 35.02605198650903,
     # }
     # net.geocode_utdf_intersections(single_intersection_coord=single_coord)
-    net.geocode_utdf_intersections()
 
     # Step 3: convert UTDF network to GMNS format (csv)
     net.utdf_to_gmns(incl_utdf=True)

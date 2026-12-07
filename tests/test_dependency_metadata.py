@@ -19,13 +19,16 @@ def test_readthedocs_keplergl_constrains_setuptools():
     """Use the same compatibility constraint in documentation builds."""
     requirements = {
         line.split("#", maxsplit=1)[0].strip()
-        for line in (PROJECT_ROOT / "requirements_readthedocs.txt")
+        for line in (PROJECT_ROOT / "docs" / "source" / "requirements.txt")
         .read_text(encoding="utf-8")
         .splitlines()
     }
 
     assert "keplergl" in requirements
     assert "setuptools<82" in requirements
+    assert "- requirements: docs/source/requirements.txt" in (
+        PROJECT_ROOT / ".readthedocs.yaml"
+    ).read_text(encoding="utf-8")
 
 
 def test_setuptools_discovers_source_packages():

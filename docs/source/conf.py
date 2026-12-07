@@ -43,7 +43,7 @@ source_suffix = {'.rst': 'restructuredtext',
                  '.md': 'markdown'}  # allow .md files to be processed as rst, if markdown is installed
 source_encoding = "utf-8"
 master_doc = "index"
-exclude_patterns = ["_build", "_build/**"]
+exclude_patterns = ["_build", "_build/**", "requirements.txt", "_static/_gmns2sumo.rst"]
 
 # -- General configuration -----------------------------------------------
 extensions = [
@@ -97,3 +97,16 @@ html_context = {
 
 # Output file base name for HTML help builder.
 htmlhelp_basename = "utdf2gmns"
+
+# These static files are outside the EPUB manifest's supported media types.
+epub_exclude_files = [
+    str(Path(path))
+    for path in (
+        ".nojekyll",
+        "_static/_gmns2sumo.rst",
+        "_static/framework (6).ico",
+        "_static/plot_university_mill_framework.pptx",
+        "_static/sumo_network_sim.mp4",
+        "_static/utdf2gmns.ico",
+    )
+]

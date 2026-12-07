@@ -1,107 +1,94 @@
-===================
-UTDF To GMNS Format
-===================
+.. _utdf-to-gmns-format:
 
-Convert UTDF files to GMNS format.
-This script converts UTDF files to GMNS format. It reads the UTDF file, extracts the relevant data, and writes it to GMNS format files.
-The resulting GMNS files are saved in the same directory as the input UTDF file.
+GMNS export
+===========
 
-    - node.csv
-
-    - link.csv
-
-    - signal.json
-
-    - utdf_nodes.csv
-
-    - utdf_links.csv
-
-    - utdf_lanes.csv
-
-    - utdf_network.csv
-
-    - utdf_phases.csv
-
-    - utdf_timeplans.csv
-
-GMNS Link Generation
-====================
-There are two ways to generate GMNS links from UTDF files:
-
-1. **Create Link Line**
-
-   - This method creates a link line from the UTDF file. It uses the coordinates of the nodes in the UTDF file to create a line that represents the link.
-   - The resulting link line is saved in the GMNS format.
-
-2. **Create Link Polygon**
-
-   - This method creates a link polygon from the UTDF file. It uses the coordinates of the nodes and number of lanes in each link to create a polygon that represents the link (`With multiple lanes for each direction`).
-
-Create Link Line
-~~~~~~~~~~~~~~~~
+``UTDF2GMNS.utdf_to_gmns()`` exports the geocoded network and its signal data.
+Follow the :doc:`quickstart <quick_start>` to generate a sample.
 
 .. code-block:: python
-    :linenos:
-    :emphasize-lines: 13
 
-    import utdf2gmns as ug
+   network.utdf_to_gmns(
+       output_dir="output/gmns",
+       incl_utdf=False,
+   )
 
-    if __name__ == "__main__":
+The default output folder is ``utdf_to_gmns`` beside the UTDF file. The four
+network tables put official GMNS fields first, followed by the extension fields.
+Unavailable optional values are blank. Each table includes its headers even
+when it has no rows. `GMNS network schemas <https://zephyr-data-specs.github.io/GMNS/#specification-tables>`_
 
-        region_name = " Bullhead City, AZ"
-        path_utdf = "datasets/data_bullhead_seg4/UTDF.csv"
+Network tables
+--------------
 
-        net = ug.UTDF2GMNS(utdf_filename=path_utdf, region_name=region_name, verbose=False)
+.. list-table::
+   :header-rows: 1
+   :class: docs-file-table
+   :widths: 34 66
 
-        single_coord = {"INTID": "39", "x_coord": -114.59807666698381, "y_coord": 35.02605198650903}
-        net.geocode_utdf_intersections(single_intersection_coord=single_coord)
+   * - File
+     - Contents
+   * - ``node.csv``
+     - Georeferenced intersections and the nodes at turn-bay boundaries
+   * - ``link.csv``
+     - Directed road links, geometry, speeds, and lane counts
+   * - ``lane.csv``
+     - Individual lanes and their GMNS numbers, SUMO indices, and geometry
+   * - ``movement.csv``
+     - Turning movements and turn-bay connections with inbound and outbound lane references
 
-        net.create_gmns_links(is_link_polygon=False)
+Coordinates are longitude and latitude. Link ``length`` uses kilometers and
+``free_speed`` uses kilometers per hour. Lane width and node elevation use
+meters. The extra fields ``length_m`` and ``free_speed_mps`` retain the values
+in meters and meters per second.
 
-Create Link Polygon
-~~~~~~~~~~~~~~~~~~~
-.. code-block:: python
-    :linenos:
-    :emphasize-lines: 13
+Lane numbers increase from left to right. The leftmost through lane is 1, and
+dedicated left-turn and U-turn lanes use negative numbers. The ``sumo_lane_index``
+field keeps the original right-to-left index. Movement lane bounds use GMNS
+numbers for contiguous groups, and the extension lists retain all lane indices.
+Link ``lanes`` counts permanent lanes, and ``total_lanes`` includes added turn
+pockets.
 
-    import utdf2gmns as ug
+.. figure:: ../_static/gmns_node_link.png
+   :figclass: docs-example-figure
+   :alt: Exported GMNS nodes and links overlaid on a street map
+   :target: https://raw.githubusercontent.com/xyluo25/utdf2gmns/17d60417d6d2eb5b196d5e7c9d0f49880e2d186f/docs/source/_static/gmns_node_link.png
 
-    if __name__ == "__main__":
+   GMNS node and link geometries from the sample network.
 
-        region_name = " Bullhead City, AZ"
-        path_utdf = "datasets/data_bullhead_seg4/UTDF.csv"
+Signal tables
+-------------
 
-        net = ug.UTDF2GMNS(utdf_filename=path_utdf, region_name=region_name, verbose=False)
+.. list-table::
+   :header-rows: 1
+   :class: docs-file-table
+   :widths: 48 52
 
-        single_coord = {"INTID": "39", "x_coord": -114.59807666698381, "y_coord": 35.02605198650903}
-        net.geocode_utdf_intersections(single_intersection_coord=single_coord)
+   * - File
+     - Contents
+   * - ``signal_controller.csv``
+     - Controller IDs, including controllers shared across intersections
+   * - ``signal_timing_plan.csv``
+     - Timing plans and cycle lengths
+   * - ``signal_timing_phase.csv``
+     - Phase timings, rings, barriers, and positions
+   * - ``signal_phase_mvmt.csv``
+     - Phase assignments for protected, permitted, and right-turn-on-red movements
+   * - ``signal_coordination.csv``
+     - Coordination references and offsets where available
+   * - ``signal_detector.csv``
+     - Detector locations and lane references where available
 
-        net.create_gmns_links(is_link_polygon=True)
+The combined UTDF snapshot becomes one all-day plan per controller. Timing
+values use seconds. Detector distances use meters, and detector lanes refer to
+the exported ``lane_num`` values. `GMNS signal schemas <https://zephyr-data-specs.github.io/GMNS/#signals>`_
 
-UTDF To GMNS
-============
-.. code-block:: python
-    :linenos:
-    :emphasize-lines: 15
+Source tables
+-------------
 
-    import utdf2gmns as ug
+Set ``incl_utdf=True`` to include the parsed UTDF data in the same folder. This
+is the default.
 
-    if __name__ == "__main__":
-
-        region_name = " Bullhead City, AZ"
-        path_utdf = "datasets/data_bullhead_seg4/UTDF.csv"
-
-        net = ug.UTDF2GMNS(utdf_filename=path_utdf, region_name=region_name, verbose=False)
-
-        single_coord = {"INTID": "39", "x_coord": -114.59807666698381, "y_coord": 35.02605198650903}
-        net.geocode_utdf_intersections(single_intersection_coord=single_coord)
-
-        net.create_gmns_links(is_link_polygon=False)
-
-        net.utdf_to_gmns(incl_utdf=True)
-
-The resulting GMNS network can be opened in QGIS, ArcGIS or any other GIS software that supports GMNS format (Below: example nodes and links).
-
-.. image:: ../_static/gmns_node_link.png
-    :width: 600px
-    :alt: GMNS node link
+* ``utdf_network.csv`` and ``utdf_nodes.csv``
+* ``utdf_links.csv`` and ``utdf_lanes.csv``
+* ``utdf_timeplans.csv`` and ``utdf_phases.csv``

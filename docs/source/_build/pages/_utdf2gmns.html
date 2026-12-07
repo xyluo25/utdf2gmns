@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UTDF To GMNS Format &mdash; utdf2gmns</title>
+  <title>GMNS export &mdash; utdf2gmns</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d35e3f8" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=129f90fb" />
 
   
     <link rel="shortcut icon" href="../_static/utdf2gmns.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=928db92d"></script>
+      <script src="../_static/documentation_options.js?v=010db75e"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -24,8 +24,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="GMNS To SUMO Format" href="_gmns2sumo.html" />
-    <link rel="prev" title="Signal Conversation" href="_signal_conversion.html" /> 
+    <link rel="next" title="SUMO export" href="_gmns2sumo.html" />
+    <link rel="prev" title="Geocoding Intersections" href="_geocoding_intersection.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -48,30 +48,29 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">utdf2gmns Navigation</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="_installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_read_utdf.html">Read UTDF Format Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_geocoding_intersection.html">Geocoding Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_signal_conversion.html">Signal Conversation</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">UTDF To GMNS Format</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#gmns-link-generation">GMNS Link Generation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#create-link-line">Create Link Line</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#create-link-polygon">Create Link Polygon</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_read_utdf.html">Prepare a UTDF file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_geocoding_intersection.html">Geocode intersections</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Conversion</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">GMNS export</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#network-tables">Network tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#signal-tables">Signal tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#source-tables">Source tables</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#utdf-to-gmns">UTDF To GMNS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_gmns2sumo.html">SUMO export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_signal_conversion.html">Signal conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_sigma_x.html">Sigma-X visualization</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="_gmns2sumo.html">GMNS To SUMO Format</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_sigma_x.html">Sigma-X Engine Visualize Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#acknowledgements">Acknowledgements</a></li>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">Citation and support</a></li>
 </ul>
 
         </div>
@@ -88,9 +87,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">UTDF To GMNS Format</li>
+      <li class="breadcrumb-item active">GMNS export</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/pages/_utdf2gmns.rst.txt" rel="nofollow"> View page source</a>
+              <a href="https://github.com/xyluo25/utdf2gmns/blob/main/docs/source/pages/_utdf2gmns.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -98,99 +97,111 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="utdf-to-gmns-format">
-<h1>UTDF To GMNS Format<a class="headerlink" href="#utdf-to-gmns-format" title="Link to this heading"></a></h1>
-<p>Convert UTDF files to GMNS format.
-This script converts UTDF files to GMNS format. It reads the UTDF file, extracts the relevant data, and writes it to GMNS format files.
-The resulting GMNS files are saved in the same directory as the input UTDF file.</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>node.csv</p></li>
-<li><p>link.csv</p></li>
-<li><p>signal.json</p></li>
-<li><p>utdf_nodes.csv</p></li>
-<li><p>utdf_links.csv</p></li>
-<li><p>utdf_lanes.csv</p></li>
-<li><p>utdf_network.csv</p></li>
-<li><p>utdf_phases.csv</p></li>
-<li><p>utdf_timeplans.csv</p></li>
-</ul>
-</div></blockquote>
-<section id="gmns-link-generation">
-<h2>GMNS Link Generation<a class="headerlink" href="#gmns-link-generation" title="Link to this heading"></a></h2>
-<p>There are two ways to generate GMNS links from UTDF files:</p>
-<ol class="arabic simple">
-<li><p><strong>Create Link Line</strong></p>
-<ul class="simple">
-<li><p>This method creates a link line from the UTDF file. It uses the coordinates of the nodes in the UTDF file to create a line that represents the link.</p></li>
-<li><p>The resulting link line is saved in the GMNS format.</p></li>
-</ul>
-</li>
-<li><p><strong>Create Link Polygon</strong></p>
-<ul class="simple">
-<li><p>This method creates a link polygon from the UTDF file. It uses the coordinates of the nodes and number of lanes in each link to create a polygon that represents the link (<cite>With multiple lanes for each direction</cite>).</p></li>
-</ul>
-</li>
-</ol>
-<section id="create-link-line">
-<h3>Create Link Line<a class="headerlink" href="#create-link-line" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">utdf2gmns</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ug</span>
-<span class="linenos"> 2</span>
-<span class="linenos"> 3</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-<span class="linenos"> 4</span>
-<span class="linenos"> 5</span>    <span class="n">region_name</span> <span class="o">=</span> <span class="s2">&quot; Bullhead City, AZ&quot;</span>
-<span class="linenos"> 6</span>    <span class="n">path_utdf</span> <span class="o">=</span> <span class="s2">&quot;datasets/data_bullhead_seg4/UTDF.csv&quot;</span>
-<span class="linenos"> 7</span>
-<span class="linenos"> 8</span>    <span class="n">net</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UTDF2GMNS</span><span class="p">(</span><span class="n">utdf_filename</span><span class="o">=</span><span class="n">path_utdf</span><span class="p">,</span> <span class="n">region_name</span><span class="o">=</span><span class="n">region_name</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="linenos"> 9</span>
-<span class="linenos">10</span>    <span class="n">single_coord</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;INTID&quot;</span><span class="p">:</span> <span class="s2">&quot;39&quot;</span><span class="p">,</span> <span class="s2">&quot;x_coord&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mf">114.59807666698381</span><span class="p">,</span> <span class="s2">&quot;y_coord&quot;</span><span class="p">:</span> <span class="mf">35.02605198650903</span><span class="p">}</span>
-<span class="linenos">11</span>    <span class="n">net</span><span class="o">.</span><span class="n">geocode_utdf_intersections</span><span class="p">(</span><span class="n">single_intersection_coord</span><span class="o">=</span><span class="n">single_coord</span><span class="p">)</span>
-<span class="linenos">12</span>
-<span class="hll"><span class="linenos">13</span>    <span class="n">net</span><span class="o">.</span><span class="n">create_gmns_links</span><span class="p">(</span><span class="n">is_link_polygon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span></pre></div>
+  <section id="gmns-export">
+<span id="utdf-to-gmns-format"></span><h1>GMNS export<a class="headerlink" href="#gmns-export" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">UTDF2GMNS.utdf_to_gmns()</span></code> exports the geocoded network and its signal data.
+Follow the <a class="reference internal" href="quick_start.html"><span class="doc">quickstart</span></a> to generate a sample.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">network</span><span class="o">.</span><span class="n">utdf_to_gmns</span><span class="p">(</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;output/gmns&quot;</span><span class="p">,</span>
+    <span class="n">incl_utdf</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
 </div>
-</section>
-<section id="create-link-polygon">
-<h3>Create Link Polygon<a class="headerlink" href="#create-link-polygon" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">utdf2gmns</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ug</span>
-<span class="linenos"> 2</span>
-<span class="linenos"> 3</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-<span class="linenos"> 4</span>
-<span class="linenos"> 5</span>    <span class="n">region_name</span> <span class="o">=</span> <span class="s2">&quot; Bullhead City, AZ&quot;</span>
-<span class="linenos"> 6</span>    <span class="n">path_utdf</span> <span class="o">=</span> <span class="s2">&quot;datasets/data_bullhead_seg4/UTDF.csv&quot;</span>
-<span class="linenos"> 7</span>
-<span class="linenos"> 8</span>    <span class="n">net</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UTDF2GMNS</span><span class="p">(</span><span class="n">utdf_filename</span><span class="o">=</span><span class="n">path_utdf</span><span class="p">,</span> <span class="n">region_name</span><span class="o">=</span><span class="n">region_name</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="linenos"> 9</span>
-<span class="linenos">10</span>    <span class="n">single_coord</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;INTID&quot;</span><span class="p">:</span> <span class="s2">&quot;39&quot;</span><span class="p">,</span> <span class="s2">&quot;x_coord&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mf">114.59807666698381</span><span class="p">,</span> <span class="s2">&quot;y_coord&quot;</span><span class="p">:</span> <span class="mf">35.02605198650903</span><span class="p">}</span>
-<span class="linenos">11</span>    <span class="n">net</span><span class="o">.</span><span class="n">geocode_utdf_intersections</span><span class="p">(</span><span class="n">single_intersection_coord</span><span class="o">=</span><span class="n">single_coord</span><span class="p">)</span>
-<span class="linenos">12</span>
-<span class="hll"><span class="linenos">13</span>    <span class="n">net</span><span class="o">.</span><span class="n">create_gmns_links</span><span class="p">(</span><span class="n">is_link_polygon</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span></pre></div>
-</div>
-</section>
-</section>
-<section id="utdf-to-gmns">
-<h2>UTDF To GMNS<a class="headerlink" href="#utdf-to-gmns" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">utdf2gmns</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ug</span>
-<span class="linenos"> 2</span>
-<span class="linenos"> 3</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-<span class="linenos"> 4</span>
-<span class="linenos"> 5</span>    <span class="n">region_name</span> <span class="o">=</span> <span class="s2">&quot; Bullhead City, AZ&quot;</span>
-<span class="linenos"> 6</span>    <span class="n">path_utdf</span> <span class="o">=</span> <span class="s2">&quot;datasets/data_bullhead_seg4/UTDF.csv&quot;</span>
-<span class="linenos"> 7</span>
-<span class="linenos"> 8</span>    <span class="n">net</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UTDF2GMNS</span><span class="p">(</span><span class="n">utdf_filename</span><span class="o">=</span><span class="n">path_utdf</span><span class="p">,</span> <span class="n">region_name</span><span class="o">=</span><span class="n">region_name</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="linenos"> 9</span>
-<span class="linenos">10</span>    <span class="n">single_coord</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;INTID&quot;</span><span class="p">:</span> <span class="s2">&quot;39&quot;</span><span class="p">,</span> <span class="s2">&quot;x_coord&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mf">114.59807666698381</span><span class="p">,</span> <span class="s2">&quot;y_coord&quot;</span><span class="p">:</span> <span class="mf">35.02605198650903</span><span class="p">}</span>
-<span class="linenos">11</span>    <span class="n">net</span><span class="o">.</span><span class="n">geocode_utdf_intersections</span><span class="p">(</span><span class="n">single_intersection_coord</span><span class="o">=</span><span class="n">single_coord</span><span class="p">)</span>
-<span class="linenos">12</span>
-<span class="linenos">13</span>    <span class="n">net</span><span class="o">.</span><span class="n">create_gmns_links</span><span class="p">(</span><span class="n">is_link_polygon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="linenos">14</span>
-<span class="hll"><span class="linenos">15</span>    <span class="n">net</span><span class="o">.</span><span class="n">utdf_to_gmns</span><span class="p">(</span><span class="n">incl_utdf</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span></pre></div>
-</div>
-<p>The resulting GMNS network can be opened in QGIS, ArcGIS or any other GIS software that supports GMNS format (Below: example nodes and links).</p>
-<a class="reference internal image-reference" href="../_images/gmns_node_link.png"><img alt="GMNS node link" src="../_images/gmns_node_link.png" style="width: 600px;" />
+<p>The default output folder is <code class="docutils literal notranslate"><span class="pre">utdf_to_gmns</span></code> beside the UTDF file. The four
+network tables put official GMNS fields first, followed by the extension fields.
+Unavailable optional values are blank. Each table includes its headers even
+when it has no rows. <a class="reference external" href="https://zephyr-data-specs.github.io/GMNS/#specification-tables">GMNS network schemas</a></p>
+<section id="network-tables">
+<h2>Network tables<a class="headerlink" href="#network-tables" title="Link to this heading"></a></h2>
+<table class="docs-file-table docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">node.csv</span></code></p></td>
+<td><p>Georeferenced intersections and the nodes at turn-bay boundaries</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link.csv</span></code></p></td>
+<td><p>Directed road links, geometry, speeds, and lane counts</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lane.csv</span></code></p></td>
+<td><p>Individual lanes and their GMNS numbers, SUMO indices, and geometry</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">movement.csv</span></code></p></td>
+<td><p>Turning movements and turn-bay connections with inbound and outbound lane references</p></td>
+</tr>
+</tbody>
+</table>
+<p>Coordinates are longitude and latitude. Link <code class="docutils literal notranslate"><span class="pre">length</span></code> uses kilometers and
+<code class="docutils literal notranslate"><span class="pre">free_speed</span></code> uses kilometers per hour. Lane width and node elevation use
+meters. The extra fields <code class="docutils literal notranslate"><span class="pre">length_m</span></code> and <code class="docutils literal notranslate"><span class="pre">free_speed_mps</span></code> retain the values
+in meters and meters per second.</p>
+<p>Lane numbers increase from left to right. The leftmost through lane is 1, and
+dedicated left-turn and U-turn lanes use negative numbers. The <code class="docutils literal notranslate"><span class="pre">sumo_lane_index</span></code>
+field keeps the original right-to-left index. Movement lane bounds use GMNS
+numbers for contiguous groups, and the extension lists retain all lane indices.
+Link <code class="docutils literal notranslate"><span class="pre">lanes</span></code> counts permanent lanes, and <code class="docutils literal notranslate"><span class="pre">total_lanes</span></code> includes added turn
+pockets.</p>
+<figure class="docs-example-figure align-default" id="id1">
+<a class="reference external image-reference" href="https://raw.githubusercontent.com/xyluo25/utdf2gmns/17d60417d6d2eb5b196d5e7c9d0f49880e2d186f/docs/source/_static/gmns_node_link.png"><img alt="Exported GMNS nodes and links overlaid on a street map" src="../_images/gmns_node_link.png" />
 </a>
+<figcaption>
+<p><span class="caption-text">GMNS node and link geometries from the sample network.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="signal-tables">
+<h2>Signal tables<a class="headerlink" href="#signal-tables" title="Link to this heading"></a></h2>
+<table class="docs-file-table docutils align-default">
+<colgroup>
+<col style="width: 48.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">signal_controller.csv</span></code></p></td>
+<td><p>Controller IDs, including controllers shared across intersections</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">signal_timing_plan.csv</span></code></p></td>
+<td><p>Timing plans and cycle lengths</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">signal_timing_phase.csv</span></code></p></td>
+<td><p>Phase timings, rings, barriers, and positions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">signal_phase_mvmt.csv</span></code></p></td>
+<td><p>Phase assignments for protected, permitted, and right-turn-on-red movements</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">signal_coordination.csv</span></code></p></td>
+<td><p>Coordination references and offsets where available</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">signal_detector.csv</span></code></p></td>
+<td><p>Detector locations and lane references where available</p></td>
+</tr>
+</tbody>
+</table>
+<p>The combined UTDF snapshot becomes one all-day plan per controller. Timing
+values use seconds. Detector distances use meters, and detector lanes refer to
+the exported <code class="docutils literal notranslate"><span class="pre">lane_num</span></code> values. <a class="reference external" href="https://zephyr-data-specs.github.io/GMNS/#signals">GMNS signal schemas</a></p>
+</section>
+<section id="source-tables">
+<h2>Source tables<a class="headerlink" href="#source-tables" title="Link to this heading"></a></h2>
+<p>Set <code class="docutils literal notranslate"><span class="pre">incl_utdf=True</span></code> to include the parsed UTDF data in the same folder. This
+is the default.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">utdf_network.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">utdf_nodes.csv</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">utdf_links.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">utdf_lanes.csv</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">utdf_timeplans.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">utdf_phases.csv</span></code></p></li>
+</ul>
 </section>
 </section>
 
@@ -198,8 +209,8 @@ The resulting GMNS files are saved in the same directory as the input UTDF file.
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="_signal_conversion.html" class="btn btn-neutral float-left" title="Signal Conversation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="_gmns2sumo.html" class="btn btn-neutral float-right" title="GMNS To SUMO Format" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="_geocoding_intersection.html" class="btn btn-neutral float-left" title="Geocoding Intersections" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="_gmns2sumo.html" class="btn btn-neutral float-right" title="SUMO export" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

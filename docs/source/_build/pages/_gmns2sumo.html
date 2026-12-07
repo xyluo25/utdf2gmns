@@ -6,17 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GMNS To SUMO Format &mdash; utdf2gmns</title>
+  <title>SUMO export &mdash; utdf2gmns</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d35e3f8" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=129f90fb" />
 
   
     <link rel="shortcut icon" href="../_static/utdf2gmns.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=928db92d"></script>
+      <script src="../_static/documentation_options.js?v=010db75e"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -24,8 +24,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Sigma-X Engine Visualize Intersections" href="_sigma_x.html" />
-    <link rel="prev" title="UTDF To GMNS Format" href="_utdf2gmns.html" /> 
+    <link rel="next" title="Signal conversion" href="_signal_conversion.html" />
+    <link rel="prev" title="GMNS export" href="_utdf2gmns.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -48,22 +48,28 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">utdf2gmns Navigation</span></p>
-<ul class="current">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="_installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_read_utdf.html">Read UTDF Format Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_geocoding_intersection.html">Geocoding Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_signal_conversion.html">Signal Conversation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_utdf2gmns.html">UTDF To GMNS Format</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">GMNS To SUMO Format</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_sigma_x.html">Sigma-X Engine Visualize Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_read_utdf.html">Prepare a UTDF file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_geocoding_intersection.html">Geocode intersections</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Conversion</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="_utdf2gmns.html">GMNS export</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">SUMO export</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#create-the-simulation">Create the simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choose-the-demand-mode">Choose the demand mode</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="_signal_conversion.html">Signal conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_sigma_x.html">Sigma-X visualization</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">Citation and support</a></li>
 </ul>
 
         </div>
@@ -80,9 +86,9 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">GMNS To SUMO Format</li>
+      <li class="breadcrumb-item active">SUMO export</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/pages/_gmns2sumo.rst.txt" rel="nofollow"> View page source</a>
+              <a href="https://github.com/xyluo25/utdf2gmns/blob/main/docs/source/pages/_gmns2sumo.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -90,45 +96,67 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="gmns-to-sumo-format">
-<h1>GMNS To SUMO Format<a class="headerlink" href="#gmns-to-sumo-format" title="Link to this heading"></a></h1>
-<p>Convert GMNS format files (from <a class="reference internal" href="_utdf2gmns.html#utdf-to-gmns-format"><span class="std std-ref">UTDF To GMNS Format</span></a>) to SUMO format.</p>
+  <section id="sumo-export">
+<span id="gmns-to-sumo-format"></span><h1>SUMO export<a class="headerlink" href="#sumo-export" title="Link to this heading"></a></h1>
+<p>Build a SUMO simulation from a geocoded Synchro UTDF network. The converter
+generates SUMO nodes, edges, connections, routes, and a configuration file.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>SUMO is an external application and is not installed by pip. Install SUMO
-and add its bin directory, containing the netconvert executable, to the
-system PATH before running this workflow.</p>
+<p>Install <a class="reference external" href="https://sumo.dlr.de/docs/Installing/index.html">SUMO</a> and add its
+<code class="docutils literal notranslate"><span class="pre">bin</span></code> directory to your system <code class="docutils literal notranslate"><span class="pre">PATH</span></code> so the converter can run <code class="docutils literal notranslate"><span class="pre">netconvert</span></code>.</p>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">utdf2gmns</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ug</span>
-<span class="linenos"> 2</span>
-<span class="linenos"> 3</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-<span class="linenos"> 4</span>
-<span class="linenos"> 5</span>    <span class="n">region_name</span> <span class="o">=</span> <span class="s2">&quot; Bullhead City, AZ&quot;</span>
-<span class="linenos"> 6</span>    <span class="n">path_utdf</span> <span class="o">=</span> <span class="s2">&quot;datasets/data_bullhead_seg4/UTDF.csv&quot;</span>
-<span class="linenos"> 7</span>
-<span class="linenos"> 8</span>    <span class="n">net</span> <span class="o">=</span> <span class="n">ug</span><span class="o">.</span><span class="n">UTDF2GMNS</span><span class="p">(</span><span class="n">utdf_filename</span><span class="o">=</span><span class="n">path_utdf</span><span class="p">,</span> <span class="n">region_name</span><span class="o">=</span><span class="n">region_name</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="linenos"> 9</span>
-<span class="linenos">10</span>    <span class="n">single_coord</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;INTID&quot;</span><span class="p">:</span> <span class="s2">&quot;39&quot;</span><span class="p">,</span> <span class="s2">&quot;x_coord&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mf">114.59807666698381</span><span class="p">,</span> <span class="s2">&quot;y_coord&quot;</span><span class="p">:</span> <span class="mf">35.02605198650903</span><span class="p">}</span>
-<span class="linenos">11</span>    <span class="n">net</span><span class="o">.</span><span class="n">geocode_utdf_intersections</span><span class="p">(</span><span class="n">single_intersection_coord</span><span class="o">=</span><span class="n">single_coord</span><span class="p">)</span>
-<span class="linenos">12</span>
-<span class="linenos">13</span>    <span class="n">net</span><span class="o">.</span><span class="n">create_gmns_links</span><span class="p">(</span><span class="n">is_link_polygon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="linenos">14</span>
-<span class="hll"><span class="linenos">15</span>    <span class="n">net</span><span class="o">.</span><span class="n">utdf_to_sumo</span><span class="p">(</span><span class="n">sim_name</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">show_warning_message</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">remove_U_turn</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span></pre></div>
+<section id="create-the-simulation">
+<h2>Create the simulation<a class="headerlink" href="#create-the-simulation" title="Link to this heading"></a></h2>
+<p>Use the geocoded <code class="docutils literal notranslate"><span class="pre">network</span></code> object from the <a class="reference internal" href="quick_start.html"><span class="doc">quickstart</span></a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">network</span><span class="o">.</span><span class="n">utdf_to_sumo</span><span class="p">(</span><span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;output/sumo&quot;</span><span class="p">,</span> <span class="n">sim_name</span><span class="o">=</span><span class="s2">&quot;bullhead&quot;</span><span class="p">)</span>
+</pre></div>
 </div>
-<p>By default, the generated SUMO network files are saved in an utdf_to_sumo
-subdirectory beside the input UTDF file. The resulting configuration can be
-opened with sumo-gui.</p>
-<a class="reference internal image-reference" href="../_images/sumo_network_sim.gif"><img alt="GMNS to SUMO network simulation" src="../_images/sumo_network_sim.gif" style="width: 100%;" />
+<p>Open the generated configuration in SUMO-GUI.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sumo-gui<span class="w"> </span>-c<span class="w"> </span>output/sumo/bullhead.sumocfg
+</pre></div>
+</div>
+<p>With the default options, the files go into an <code class="docutils literal notranslate"><span class="pre">utdf_to_sumo</span></code> folder beside
+the source UTDF file and use the prefix <code class="docutils literal notranslate"><span class="pre">utdf_to_sumo</span></code>.</p>
+</section>
+<section id="choose-the-demand-mode">
+<h2>Choose the demand mode<a class="headerlink" href="#choose-the-demand-mode" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flow_mode=&quot;network&quot;</span></code></p></td>
+<td><p>Default. Builds network-level vehicle routes from UTDF turning counts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flow_mode=&quot;intersection&quot;</span></code></p></td>
+<td><p>Builds intersection-level flows and uses a SUMO router to create routes.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Set <code class="docutils literal notranslate"><span class="pre">remove_loop_detectors=False</span></code> to create the additional-files XML for loop
+detectors. Use <code class="docutils literal notranslate"><span class="pre">sim_duration</span></code> in seconds to change the simulation length.</p>
+<figure class="docs-example-figure align-default" id="id1">
+<a class="reference external image-reference" href="https://raw.githubusercontent.com/xyluo25/utdf2gmns/17d60417d6d2eb5b196d5e7c9d0f49880e2d186f/docs/source/_static/plot_university_mill_sumo.png"><img alt="University Drive and Mill Avenue intersection represented in SUMO" src="../_images/plot_university_mill_sumo.png" />
 </a>
+<figcaption>
+<p><span class="caption-text">The University Drive and Mill Avenue example in SUMO.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="_utdf2gmns.html" class="btn btn-neutral float-left" title="UTDF To GMNS Format" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="_sigma_x.html" class="btn btn-neutral float-right" title="Sigma-X Engine Visualize Intersections" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="_utdf2gmns.html" class="btn btn-neutral float-left" title="GMNS export" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="_signal_conversion.html" class="btn btn-neutral float-right" title="Signal conversion" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

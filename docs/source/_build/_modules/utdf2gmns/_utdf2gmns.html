@@ -9,13 +9,13 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=8d35e3f8" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=129f90fb" />
 
   
     <link rel="shortcut icon" href="../../_static/utdf2gmns.ico"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=928db92d"></script>
+      <script src="../../_static/documentation_options.js?v=010db75e"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -45,22 +45,24 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">utdf2gmns Navigation</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../pages/_installation.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/_read_utdf.html">Read UTDF Format Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/_geocoding_intersection.html">Geocoding Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/_signal_conversion.html">Signal Conversation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/_utdf2gmns.html">UTDF To GMNS Format</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/_gmns2sumo.html">GMNS To SUMO Format</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/_sigma_x.html">Sigma-X Engine Visualize Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/api_reference.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../pages/support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pages/quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pages/_read_utdf.html">Prepare a UTDF file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pages/_geocoding_intersection.html">Geocode intersections</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Conversion</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../pages/_utdf2gmns.html">GMNS export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pages/_gmns2sumo.html">SUMO export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pages/_signal_conversion.html">Signal conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pages/_sigma_x.html">Sigma-X visualization</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../pages/api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../pages/support.html">Citation and support</a></li>
 </ul>
 
         </div>
@@ -96,7 +98,6 @@
 <span class="c1">##############################################################</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
@@ -120,6 +121,7 @@
                                                             <span class="n">generate_gmns_link</span><span class="p">,</span>
                                                             <span class="n">generate_gmns_movement</span><span class="p">,</span>
                                                             <span class="n">generate_gmns_node</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">utdf2gmns.func_lib.gmns.generate_gmns_signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_gmns_signals</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">utdf2gmns.func_lib.gmns.sigma_x_process_signal_intersection</span><span class="w"> </span><span class="kn">import</span> <span class="n">cvt_utdf_to_signal_intersection</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">utdf2gmns.func_lib.sumo.signal_intersections</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_signal_control</span>
@@ -388,7 +390,11 @@
 
     <span class="nd">@pf</span><span class="o">.</span><span class="n">func_running_time</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">utdf_to_gmns_signal_ints</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot; Empower Sigma-X engine to generate each signal intersection with visualization  &quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate Sigma-X visualizations of signalized intersections.</span>
+
+<span class="sd">        This workflow requires the ``sigma-x`` extra and desktop Microsoft</span>
+<span class="sd">        Excel on Windows or macOS.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Running Sigma-X engine... </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="c1"># print out approximate time for processing</span>
@@ -403,22 +409,16 @@
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">utdf_to_gmns</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">incl_utdf</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">is_link_polygon</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert UTDF data to GMNS data and save to the output directory</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Export a geocoded UTDF network and its signals as GMNS CSVs.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            out_dir (str): output directory to save the GMNS data, defaults to the same directory as the UTDF file.</span>
-<span class="sd">            incl_utdf (bool): whether to save the UTDF data to the output directory, defaults to True.</span>
-<span class="sd">            is_link_polygon (bool): retained for API compatibility. GMNS export</span>
-<span class="sd">                now writes directed link centerlines so turn-bay links remain</span>
-<span class="sd">                consistent with the SUMO network.</span>
+<span class="sd">            output_dir (str): Directory for the CSVs. Defaults to ``utdf_to_gmns`` beside the UTDF file.</span>
+<span class="sd">            incl_utdf (bool): Include the six parsed source UTDF tables. Defaults to True.</span>
+<span class="sd">            is_link_polygon (bool): Retained for API compatibility. The CSV writer uses link and lane polygons.</span>
 
 <span class="sd">        Note:</span>
-<span class="sd">            - the UTDF data includes Nodes, Networks, Timeplans, Links, Lanes, and Phases.</span>
-<span class="sd">            - the GMNS data includes node.csv, link.csv, lane.csv,</span>
-<span class="sd">              movement.csv, and signal.json.</span>
-
-<span class="sd">        Raises:</span>
-<span class="sd">            FileNotFoundError: Output directory not found!</span>
+<span class="sd">            Call ``geocode_utdf_intersections()`` before exporting. The export</span>
+<span class="sd">            includes four network tables and six signal tables.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            bool: whether the conversion is successful.</span>
@@ -450,13 +450,7 @@
                                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">gmns_output_dir</span><span class="p">,</span> <span class="s2">&quot;movement.csv&quot;</span><span class="p">),</span>
                                <span class="n">net_unit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">network_unit</span><span class="p">)</span>
 
-        <span class="n">signal_control_for_output</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="n">_normalize_utdf_node_id</span><span class="p">(</span><span class="n">node_id</span><span class="p">):</span> <span class="n">signal_control</span>
-            <span class="k">for</span> <span class="n">node_id</span><span class="p">,</span> <span class="n">signal_control</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">network_signal_control</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">_normalize_utdf_node_id</span><span class="p">(</span><span class="n">node_id</span><span class="p">)</span>
-        <span class="p">}</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">gmns_output_dir</span><span class="p">,</span> <span class="s2">&quot;signal.json&quot;</span><span class="p">),</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-            <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">signal_control_for_output</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+        <span class="n">generate_gmns_signals</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_utdf_dict</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">network_signal_control</span><span class="p">,</span> <span class="n">gmns_output_dir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">network_unit</span><span class="p">)</span>
 
         <span class="c1"># save the UTDF data to the output directory</span>
         <span class="k">if</span> <span class="n">incl_utdf</span><span class="p">:</span>
@@ -493,8 +487,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert UTDF to SUMO and save networks to the output directory</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            output_dir (str): the output directory for the generated sumo files.</span>
-<span class="sd">                Defaults to &quot;&quot;. If not provided, the output directory is the same as the UTDF file.</span>
+<span class="sd">            output_dir (str): Directory for the SUMO files. Defaults to ``utdf_to_sumo`` beside the UTDF file.</span>
 
 <span class="sd">            sim_name (str): name the generated sumo files. Defaults to &quot;&quot;.</span>
 <span class="sd">                If not provided, the name is &quot;utdf_to_sumo&quot;.</span>
@@ -508,8 +501,7 @@
 <span class="sd">            remove_loop_detectors (bool): whether to skip loop detector generation.</span>
 <span class="sd">                Defaults to True.</span>
 
-<span class="sd">            sim_start_time (int): the start time of the simulation in seconds.</span>
-<span class="sd">                The program will extract start time from UTDF file, if not provided, will use the default value of 0.</span>
+<span class="sd">            sim_start_time (int): Start time in seconds when the UTDF has no scenario time. Defaults to 0.</span>
 
 <span class="sd">            sim_duration (int): the duration of the simulation in seconds.</span>
 <span class="sd">                Defaults to 3600 seconds (1 hour).</span>

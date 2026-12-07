@@ -1,0 +1,16 @@
+# Runtime dependencies used by Sphinx autodoc.
+-r ../../requirements.txt
+
+# Documentation theme and extensions.
+sphinx
+sphinx-rtd-theme
+myst-parser
+sphinx-copybutton
+
+# Existing documentation and visualization tooling.
+coverage
+keplergl
+matplotlib
+pyarrow
+pytest
+setuptools<82  # Kepler.gl uses pkg_resources.

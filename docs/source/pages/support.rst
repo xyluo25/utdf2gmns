@@ -1,51 +1,47 @@
-================
-Citation Request
-================
+Citation and support
+====================
 
-Please include this citation if you use this library.
+Cite the project
+----------------
 
-Use the copy button in the upper-right corner of the citation block [XiangyongLuo]_:
+If you use utdf2gmns in research, cite the conference paper. The code block
+provides a copy button.
 
 .. code-block:: text
-    :class: copyable-citation
+   :class: copyable-citation
 
-    Luo, Xiangyong, Yiran Zhang, Guanhao Xu, Wan Li, Ross Wang, and Xuesong Simon Zhou. "Automating Traffic Microsimulation from SYNCHRO UTDF to SUMO." In 2025 Winter Simulation Conference (WSC), pp. 2320-2331. IEEE, 2025.
+   Luo, X., Zhang, Y., & Zhou, X. S. (2026). utdf2gmns: A Python Package for Mobility Simulation from UTDF to SUMO. Journal of Open Source Software, 11(127), 10619.
 
-If you have an open-ended or a research question, you can contact us via
-    luoxiangyong01@gmail.com
+   Luo, X., Zhang, Y., Xu, G., Li, W., Wang, R., & Zhou, X. S. (2025). Automating Traffic Microsimulation from SYNCHRO UTDF to SUMO. *2025 Winter Simulation Conference (WSC)*, 2320–2331. IEEE.
 
-==============
-Official Links
-==============
+For a version-specific software citation, use the archived v1.2.6 release.
+`Conference paper <https://ieeexplore.ieee.org/abstract/document/11338949>`_ ·
+`Software archive <https://doi.org/10.5281/zenodo.23817796>`_
 
-* Official source code repo: https://github.com/xyluo25/utdf2gmns
-* Official document: https://utdf2gmns.readthedocs.io/
-* Download releases: https://pypi.org/project/utdf2gmns/
-* Issue tracker: https://github.com/xyluo25/utdf2gmns/issues
+Get help or contribute
+----------------------
 
-=======
-License
-=======
+Open a GitHub issue for a reproducible conversion problem. Include the command,
+package version, error output, and a UTDF sample you can share.
 
-The project is licensed under MIT license.
+`Issue forms <https://github.com/xyluo25/utdf2gmns/issues/new/choose>`_ ·
+`Contributing guide <https://github.com/xyluo25/utdf2gmns/blob/main/CONTRIBUTING.md>`_ ·
+`PyPI releases <https://pypi.org/project/utdf2gmns/>`_
 
-=========
-Reference
-=========
+For research questions, contact Xiangyong Luo at
+`luoxiangyong01@gmail.com <mailto:luoxiangyong01@gmail.com>`_.
 
-.. [XiangyongLuo] Luo, Xiangyong, Yiran Zhang, Guanhao Xu, Wan Li, Ross Wang, and Xuesong Simon Zhou. "Automating Traffic Microsimulation from SYNCHRO UTDF to SUMO." In 2025 Winter Simulation Conference (WSC), pp. 2320-2331. IEEE, 2025. (https://ieeexplore.ieee.org/abstract/document/11338949)
-
-
-================
 Acknowledgements
-================
+----------------
 
-the utdf2gmns thank the following individuals and organizations for their contributions and support:
+* Prof. Xuesong Simon Zhou (Arizona State University) advised on traffic
+  simulation and data formats.
+* Prof. Milan Zlatkovic (University of Wyoming) contributed the Sigma-X
+  engine and intersection modeling expertise.
+* Dr. Yiran Zhang (University of Washington) helped develop and debug the
+  signal conversion.
+* Oak Ridge National Laboratory provided datasets used in early development
+  and testing.
 
-    - **Prof. Xuesong Simon Zhou** for Arizona State University, for his valueable feedback and suggestions during the development of the project. His insights on traffic simulation and data formats were instrumental in shaping the direction of this library.
-
-    - **Prof. Milan Zlatkovic** from University of Wyoming, for the power of sigma-x engine to visualize signalized intersections and his expertise in traffic modeling and simulation has been invaluable.
-
-    - **Dr. Yiran Zhang** from University of Washington, for her valuable feedback and debuging of signal conversation during the early development of the project.
-
-    - **Oak Ridge National Lab (ORNL)** for providing the datasets used in the early development and testing of this library. Their commitment to open data and research collaboration has greatly facilitated this work.
+utdf2gmns is distributed under the
+`MIT license <https://github.com/xyluo25/utdf2gmns/blob/main/LICENSE>`_.

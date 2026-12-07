@@ -10,13 +10,13 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=8d35e3f8" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=129f90fb" />
 
   
     <link rel="shortcut icon" href="../_static/utdf2gmns.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=928db92d"></script>
+      <script src="../_static/documentation_options.js?v=010db75e"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -24,8 +24,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Quick Start Guide" href="quick_start.html" />
-    <link rel="prev" title="Welcome to utdf2gmns documentation!" href="../index.html" /> 
+    <link rel="next" title="Quick start" href="quick_start.html" />
+    <link rel="prev" title="utdf2gmns" href="../index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -48,35 +48,31 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">utdf2gmns Navigation</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#default-installation">Default installation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#optional-dependency-groups">Optional dependency groups</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#extended-data-and-visualization-dependencies">Extended data and visualization dependencies</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#sigma-x-intersection-visualization">Sigma-X intersection visualization</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#testing-and-documentation">Testing and documentation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#all-optional-dependencies">All optional dependencies</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="#editable-source-installation">Editable source installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-pypi">Install from PyPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-a-checkout">Install from a checkout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#add-an-extra">Add an extra</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-the-documentation-locally">Build the documentation locally</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#external-applications">External applications</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_read_utdf.html">Read UTDF Format Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_geocoding_intersection.html">Geocoding Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_signal_conversion.html">Signal Conversation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_utdf2gmns.html">UTDF To GMNS Format</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_gmns2sumo.html">GMNS To SUMO Format</a></li>
-<li class="toctree-l1"><a class="reference internal" href="_sigma_x.html">Sigma-X Engine Visualize Intersections</a></li>
-<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html">Citation Request</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#official-links">Official Links</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#license">License</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#reference">Reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="support.html#acknowledgements">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_read_utdf.html">Prepare a UTDF file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_geocoding_intersection.html">Geocode intersections</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Conversion</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="_utdf2gmns.html">GMNS export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_gmns2sumo.html">SUMO export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_signal_conversion.html">Signal conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_sigma_x.html">Sigma-X visualization</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="support.html">Citation and support</a></li>
 </ul>
 
         </div>
@@ -95,7 +91,7 @@
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
       <li class="breadcrumb-item active">Installation</li>
       <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/pages/_installation.rst.txt" rel="nofollow"> View page source</a>
+              <a href="https://github.com/xyluo25/utdf2gmns/blob/main/docs/source/pages/_installation.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
   </ul>
   <hr/>
@@ -105,83 +101,76 @@
              
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
-<section id="requirements">
-<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
 <p>utdf2gmns supports Python 3.10 through 3.13.</p>
-</section>
-<section id="default-installation">
-<h2>Default installation<a class="headerlink" href="#default-installation" title="Link to this heading"></a></h2>
-<p>Install the latest stable release from <a class="reference external" href="https://pypi.org/project/utdf2gmns">PyPI</a> with <a class="reference external" href="https://packaging.python.org/key_projects/#pip">pip</a>:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install utdf2gmns</span>
+<section id="install-from-pypi">
+<h2>Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>utdf2gmns
 </pre></div>
 </div>
-<p>The default installation includes the runtime dependencies declared in
-requirements.txt: geocoder, GeoPandas, geopy, pandas, pyproj, pyufunc,
-Shapely, and sumolib.</p>
+<p>The default install provides the Python dependencies for geocoding and GMNS
+export. See the <a class="reference internal" href="quick_start.html"><span class="doc">quickstart</span></a> for a conversion with the bundled
+dataset.</p>
 </section>
-<section id="optional-dependency-groups">
-<h2>Optional dependency groups<a class="headerlink" href="#optional-dependency-groups" title="Link to this heading"></a></h2>
-<p>Quote package specifications containing square brackets so the command works
-consistently across shells.</p>
-<section id="extended-data-and-visualization-dependencies">
-<h3>Extended data and visualization dependencies<a class="headerlink" href="#extended-data-and-visualization-dependencies" title="Link to this heading"></a></h3>
-<p>The base extra installs the complete optional data and visualization stack,
-including Matplotlib and Kepler.gl:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install &quot;utdf2gmns[base]&quot;</span>
-</pre></div>
-</div>
-<p>The latest stable Kepler.gl release still imports pkg_resources, which
-Setuptools 82 removed. The base extra therefore applies a temporary
-Setuptools version constraint automatically; no separate compatibility
-command is required.</p>
-</section>
-<section id="sigma-x-intersection-visualization">
-<h3>Sigma-X intersection visualization<a class="headerlink" href="#sigma-x-intersection-visualization" title="Link to this heading"></a></h3>
-<p>Install the Sigma-X Python dependency with:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install &quot;utdf2gmns[sigma-x]&quot;</span>
-</pre></div>
-</div>
-<p>Sigma-X requires desktop Microsoft Excel and is supported only on Windows and
-macOS. The platform marker intentionally skips xlwings on Linux. Calling the
-Sigma-X workflow on an unsupported platform prints an explanatory message and
-returns False.</p>
-</section>
-<section id="testing-and-documentation">
-<h3>Testing and documentation<a class="headerlink" href="#testing-and-documentation" title="Link to this heading"></a></h3>
-<p>Install the test and documentation tools with:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install &quot;utdf2gmns[test]&quot;</span>
+<section id="install-from-a-checkout">
+<h2>Install from a checkout<a class="headerlink" href="#install-from-a-checkout" title="Link to this heading"></a></h2>
+<p>Run this command from the repository root to use the source version.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </pre></div>
 </div>
 </section>
-<section id="all-optional-dependencies">
-<h3>All optional dependencies<a class="headerlink" href="#all-optional-dependencies" title="Link to this heading"></a></h3>
-<p>Install all package extras with:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install &quot;utdf2gmns[all]&quot;</span>
-</pre></div>
-</div>
-<p>The all extra combines base, sigma-x, and test. Platform markers still apply,
-so Linux does not install the desktop Excel integration.</p>
+<section id="add-an-extra">
+<h2>Add an extra<a class="headerlink" href="#add-an-extra" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 35.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Extra</p></th>
+<th class="head"><p>Install from PyPI</p></th>
+<th class="head"><p>Use it for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;utdf2gmns[base]&quot;</span></code></p></td>
+<td><p>Matplotlib plots, interactive Kepler.gl maps, and the extended data stack</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sigma-x</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;utdf2gmns[sigma-x]&quot;</span></code></p></td>
+<td><p>Signalized intersection visualizations on Windows or macOS with desktop Excel</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;utdf2gmns[test]&quot;</span></code></p></td>
+<td><p>Unit tests and documentation tools</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;utdf2gmns[all]&quot;</span></code></p></td>
+<td><p>All extras supported on your platform</p></td>
+</tr>
+</tbody>
+</table>
+<p>For an editable install with an extra, use a command such as
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[base]&quot;</span></code>. The <code class="docutils literal notranslate"><span class="pre">base</span></code> extra applies the Setuptools
+version required by Kepler.gl.</p>
 </section>
-</section>
-<section id="editable-source-installation">
-<h2>Editable source installation<a class="headerlink" href="#editable-source-installation" title="Link to this heading"></a></h2>
-<p>From a repository checkout, install the project and the desired extras in
-editable mode:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">python -m pip install -e .</span>
-<span class="go">python -m pip install -e &quot;.[base]&quot;</span>
-<span class="go">python -m pip install -e &quot;.[sigma-x]&quot;</span>
+<section id="build-the-documentation-locally">
+<h2>Build the documentation locally<a class="headerlink" href="#build-the-documentation-locally" title="Link to this heading"></a></h2>
+<p>Run these commands from the repository root to use the Read the Docs
+requirements and write the HTML to <code class="docutils literal notranslate"><span class="pre">docs/source/_build/html</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>docs/source/requirements.txt
+python<span class="w"> </span>-m<span class="w"> </span>sphinx<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>docs/source<span class="w"> </span>docs/source/_build/html
 </pre></div>
 </div>
 </section>
 <section id="external-applications">
 <h2>External applications<a class="headerlink" href="#external-applications" title="Link to this heading"></a></h2>
-<p>Some optional workflows require applications that pip does not install:</p>
 <ul class="simple">
-<li><p><strong>SUMO conversion:</strong> Install SUMO separately and add its bin directory,
-containing the netconvert executable, to the system PATH before calling
-the SUMO conversion workflow.</p></li>
-<li><p><strong>Sigma-X visualization:</strong> Install desktop Microsoft Excel and use Windows
-or macOS.</p></li>
+<li><p><strong>SUMO</strong> requires a local SUMO installation and <code class="docutils literal notranslate"><span class="pre">netconvert</span></code> on your
+<code class="docutils literal notranslate"><span class="pre">PATH</span></code>. See <a class="reference internal" href="_gmns2sumo.html"><span class="doc">SUMO export</span></a>.</p></li>
+<li><p><strong>Sigma-X</strong> requires desktop Microsoft Excel on Windows or macOS. See
+<a class="reference internal" href="_sigma_x.html"><span class="doc">Sigma-X visualization</span></a>.</p></li>
 </ul>
 </section>
 </section>
@@ -190,8 +179,8 @@ or macOS.</p></li>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../index.html" class="btn btn-neutral float-left" title="Welcome to utdf2gmns documentation!" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="quick_start.html" class="btn btn-neutral float-right" title="Quick Start Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../index.html" class="btn btn-neutral float-left" title="utdf2gmns" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quick_start.html" class="btn btn-neutral float-right" title="Quick start" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

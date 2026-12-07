@@ -29,3 +29,4 @@ The generated SUMO network files are saved in the same directory as the input UT
 .. image:: ../_static/sumo_network_sim.gif
     :width: 100%
     :alt: GMNS to SUMO network simulation
+    :target: https://raw.githubusercontent.com/xyluo25/utdf2gmns/17d60417d6d2eb5b196d5e7c9d0f49880e2d186f/docs/source/_static/sumo_network_sim.gif

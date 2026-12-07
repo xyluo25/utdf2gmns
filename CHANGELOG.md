@@ -25,6 +25,21 @@
 - Fresh Bullhead City, Chattanooga, and Tempe exports matched all 54 official columns across the four network tables. Header, primary key, topology, lane range, permanent-lane count, and detector-reference checks passed. Tempe excluded added pockets from the permanent count on 726 links.
 - The strict Sphinx build passed. The full test run had 59 passes and two existing JSON assertions that failed because the current workspace has signal JSON writing disabled.
 
+### Documentation refresh
+
+- Reworked `README.md` and `docs/source/index.rst` around a reproducible Bullhead City example and direct links to the GMNS, SUMO, and visualization workflows. Preserved the versioned Zenodo citation and project credits.
+- Updated the installation, quickstart, export, signal conversion, and citation pages under `docs/source/pages/`. Matched the examples and API docstrings in `utdf2gmns/_utdf2gmns.py` to the CSV outputs and SUMO workflow in the current checkout.
+- Updated `docs/source/_static/custom.css` with responsive layouts, system typography, light and dark colors, and visible keyboard focus. Excluded the requirements manifest from Sphinx's document discovery in `docs/source/conf.py`.
+- Verified the GMNS and SUMO examples with the bundled UTDF file. They produce ten GMNS CSVs and a SUMO configuration with valid input paths.
+- The strict Sphinx build passed. Checked rendered links and images, desktop and mobile layouts, dark mode, keyboard focus and navigation, and the mobile menu.
+
+### Documentation build and figures
+
+- Added `docs/source/requirements.txt` for Read the Docs. Wired it into `.readthedocs.yaml`, kept `requirements_readthedocs.txt` as a forwarding file, and updated the installation guide and dependency checks.
+- Pinned the `README.md` image to a published GitHub commit. The Sphinx pages now link to their GitHub Raw originals and bundle 15 figures in HTML, EPUB, and LaTeX. `docs/source/conf.py` skips the legacy static RST during document discovery and excludes unsupported assets from EPUB packaging.
+- Confirmed that all 18 GitHub Raw asset URLs return HTTP 200 with image content types. Both the wheel and source archive passed `twine check --strict`, and the PyPI README renderer retained the figure and its alt text in both.
+- The requirements resolved for Linux with Python 3.12. Five dependency tests, Ruff, strict Sphinx HTML, EPUB, and LaTeX builds, and whitespace checks on the source changes passed. The repository-wide whitespace check flagged separate generated HTML changes under `docs/source/_build`. Local PDF compilation requires `cmap.sty`, which is missing from the installed TinyTeX distribution.
+
 ## Unreleased - 2026-10-31
 
 ### Branch synchronization

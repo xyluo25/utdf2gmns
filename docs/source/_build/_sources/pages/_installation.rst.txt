@@ -1,103 +1,70 @@
-============
 Installation
-============
-
-Requirements
 ============
 
 utdf2gmns supports Python 3.10 through 3.13.
 
-Default installation
-====================
+Install from PyPI
+-----------------
 
-Install the latest stable release from PyPI_ with pip_:
+.. code-block:: bash
 
-.. code-block:: console
+   python -m pip install utdf2gmns
 
-    python -m pip install utdf2gmns
+The default install provides the Python dependencies for geocoding and GMNS
+export. See the :doc:`quickstart <quick_start>` for a conversion with the bundled
+dataset.
 
-The default installation includes the runtime dependencies declared in
-requirements.txt: geocoder, GeoPandas, geopy, pandas, pyproj, pyufunc,
-Shapely, and sumolib.
+Install from a checkout
+-----------------------
 
-Optional dependency groups
-==========================
+Run this command from the repository root to use the source version.
 
-Quote package specifications containing square brackets so the command works
-consistently across shells.
+.. code-block:: bash
 
-Extended data and visualization dependencies
---------------------------------------------
+   python -m pip install -e .
 
-The base extra installs the complete optional data and visualization stack,
-including Matplotlib and Kepler.gl:
+Add an extra
+------------
 
-.. code-block:: console
+.. list-table::
+   :header-rows: 1
+   :widths: 20 35 45
 
-    python -m pip install "utdf2gmns[base]"
+   * - Extra
+     - Install from PyPI
+     - Use it for
+   * - ``base``
+     - ``python -m pip install "utdf2gmns[base]"``
+     - Matplotlib plots, interactive Kepler.gl maps, and the extended data stack
+   * - ``sigma-x``
+     - ``python -m pip install "utdf2gmns[sigma-x]"``
+     - Signalized intersection visualizations on Windows or macOS with desktop Excel
+   * - ``test``
+     - ``python -m pip install "utdf2gmns[test]"``
+     - Unit tests and documentation tools
+   * - ``all``
+     - ``python -m pip install "utdf2gmns[all]"``
+     - All extras supported on your platform
 
-The latest stable Kepler.gl release still imports pkg_resources, which
-Setuptools 82 removed. The base extra therefore applies a temporary
-Setuptools version constraint automatically; no separate compatibility
-command is required.
+For an editable install with an extra, use a command such as
+``python -m pip install -e ".[base]"``. The ``base`` extra applies the Setuptools
+version required by Kepler.gl.
 
-Sigma-X intersection visualization
-----------------------------------
+Build the documentation locally
+-------------------------------
 
-Install the Sigma-X Python dependency with:
+Run these commands from the repository root to use the Read the Docs
+requirements and write the HTML to ``docs/source/_build/html``.
 
-.. code-block:: console
+.. code-block:: bash
 
-    python -m pip install "utdf2gmns[sigma-x]"
-
-Sigma-X requires desktop Microsoft Excel and is supported only on Windows and
-macOS. The platform marker intentionally skips xlwings on Linux. Calling the
-Sigma-X workflow on an unsupported platform prints an explanatory message and
-returns False.
-
-Testing and documentation
--------------------------
-
-Install the test and documentation tools with:
-
-.. code-block:: console
-
-    python -m pip install "utdf2gmns[test]"
-
-All optional dependencies
--------------------------
-
-Install all package extras with:
-
-.. code-block:: console
-
-    python -m pip install "utdf2gmns[all]"
-
-The all extra combines base, sigma-x, and test. Platform markers still apply,
-so Linux does not install the desktop Excel integration.
-
-Editable source installation
-============================
-
-From a repository checkout, install the project and the desired extras in
-editable mode:
-
-.. code-block:: console
-
-    python -m pip install -e .
-    python -m pip install -e ".[base]"
-    python -m pip install -e ".[sigma-x]"
+   python -m pip install -r docs/source/requirements.txt
+   python -m sphinx -b html docs/source docs/source/_build/html
 
 External applications
-=====================
+---------------------
 
-Some optional workflows require applications that pip does not install:
-
-* **SUMO conversion:** Install SUMO separately and add its bin directory,
-  containing the netconvert executable, to the system PATH before calling
-  the SUMO conversion workflow.
-* **Sigma-X visualization:** Install desktop Microsoft Excel and use Windows
-  or macOS.
-
-.. _PyPI: https://pypi.org/project/utdf2gmns
-.. _pip: https://packaging.python.org/key_projects/#pip
+* **SUMO** requires a local SUMO installation and ``netconvert`` on your
+  ``PATH``. See :doc:`SUMO export <_gmns2sumo>`.
+* **Sigma-X** requires desktop Microsoft Excel on Windows or macOS. See
+  :doc:`Sigma-X visualization <_sigma_x>`.

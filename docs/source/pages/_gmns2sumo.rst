@@ -1,40 +1,54 @@
-===================
-GMNS To SUMO Format
-===================
+.. _gmns-to-sumo-format:
 
-Convert GMNS format files (from :ref:`UTDF To GMNS Format`) to SUMO format.
+SUMO export
+===========
+
+Build a SUMO simulation from a geocoded Synchro UTDF network. The converter
+generates SUMO nodes, edges, connections, routes, and a configuration file.
 
 .. important::
 
-    SUMO is an external application and is not installed by pip. Install SUMO
-    and add its bin directory, containing the netconvert executable, to the
-    system PATH before running this workflow.
+   Install `SUMO <https://sumo.dlr.de/docs/Installing/index.html>`_ and add its
+   ``bin`` directory to your system ``PATH`` so the converter can run ``netconvert``.
+
+Create the simulation
+---------------------
+
+Use the geocoded ``network`` object from the :doc:`quickstart <quick_start>`.
 
 .. code-block:: python
-    :linenos:
-    :emphasize-lines: 15
 
-    import utdf2gmns as ug
+   network.utdf_to_sumo(output_dir="output/sumo", sim_name="bullhead")
 
-    if __name__ == "__main__":
+Open the generated configuration in SUMO-GUI.
 
-        region_name = " Bullhead City, AZ"
-        path_utdf = "datasets/data_bullhead_seg4/UTDF.csv"
+.. code-block:: bash
 
-        net = ug.UTDF2GMNS(utdf_filename=path_utdf, region_name=region_name, verbose=False)
+   sumo-gui -c output/sumo/bullhead.sumocfg
 
-        single_coord = {"INTID": "39", "x_coord": -114.59807666698381, "y_coord": 35.02605198650903}
-        net.geocode_utdf_intersections(single_intersection_coord=single_coord)
+With the default options, the files go into an ``utdf_to_sumo`` folder beside
+the source UTDF file and use the prefix ``utdf_to_sumo``.
 
-        net.create_gmns_links(is_link_polygon=False)
+Choose the demand mode
+----------------------
 
-        net.utdf_to_sumo(sim_name="", show_warning_message=True, remove_U_turn=True)
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
+   * - Option
+     - Behavior
+   * - ``flow_mode="network"``
+     - Default. Builds network-level vehicle routes from UTDF turning counts.
+   * - ``flow_mode="intersection"``
+     - Builds intersection-level flows and uses a SUMO router to create routes.
 
-By default, the generated SUMO network files are saved in an utdf_to_sumo
-subdirectory beside the input UTDF file. The resulting configuration can be
-opened with sumo-gui.
+Set ``remove_loop_detectors=False`` to create the additional-files XML for loop
+detectors. Use ``sim_duration`` in seconds to change the simulation length.
 
-.. image:: ../_static/sumo_network_sim.gif
-    :width: 100%
-    :alt: GMNS to SUMO network simulation
+.. figure:: ../_static/plot_university_mill_sumo.png
+   :figclass: docs-example-figure
+   :alt: University Drive and Mill Avenue intersection represented in SUMO
+   :target: https://raw.githubusercontent.com/xyluo25/utdf2gmns/17d60417d6d2eb5b196d5e7c9d0f49880e2d186f/docs/source/_static/plot_university_mill_sumo.png
+
+   The University Drive and Mill Avenue example in SUMO.
