@@ -6,7 +6,6 @@
 ##############################################################
 
 import os
-import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -30,6 +29,7 @@ from utdf2gmns.func_lib.gmns.generate_lane_movement import (generate_gmns_lane,
                                                             generate_gmns_link,
                                                             generate_gmns_movement,
                                                             generate_gmns_node)
+from utdf2gmns.func_lib.gmns.generate_gmns_signals import generate_gmns_signals
 from utdf2gmns.func_lib.gmns.sigma_x_process_signal_intersection import cvt_utdf_to_signal_intersection
 
 from utdf2gmns.func_lib.sumo.signal_intersections import parse_signal_control
@@ -311,7 +311,7 @@ class UTDF2GMNS:
         """Convert UTDF data to GMNS data and save to the output directory
 
         Args:
-            out_dir (str): output directory to save the GMNS data, defaults to the same directory as the UTDF file.
+            output_dir (str): output directory, defaults to ``utdf_to_gmns`` beside the UTDF file.
             incl_utdf (bool): whether to save the UTDF data to the output directory, defaults to True.
             is_link_polygon (bool): retained for API compatibility. GMNS export
                 now writes directed link centerlines so turn-bay links remain
@@ -319,8 +319,8 @@ class UTDF2GMNS:
 
         Note:
             - the UTDF data includes Nodes, Networks, Timeplans, Links, Lanes, and Phases.
-            - the GMNS data includes node.csv, link.csv, lane.csv,
-              movement.csv, and signal.json.
+            - The GMNS export includes the network CSVs and the six GMNS signal tables.
+            - ``signals.json`` and ``signal.json`` contain the same per-node signal data.
 
         Raises:
             FileNotFoundError: Output directory not found!
@@ -355,13 +355,7 @@ class UTDF2GMNS:
                                os.path.join(gmns_output_dir, "movement.csv"),
                                net_unit=self.network_unit)
 
-        signal_control_for_output = {
-            _normalize_utdf_node_id(node_id): signal_control
-            for node_id, signal_control in self.network_signal_control.items()
-            if _normalize_utdf_node_id(node_id)
-        }
-        with open(os.path.join(gmns_output_dir, "signal.json"), "w") as f:
-            json.dump(signal_control_for_output, f)
+        generate_gmns_signals(self._utdf_dict, self.network_signal_control, gmns_output_dir, self.network_unit)
 
         # save the UTDF data to the output directory
         if incl_utdf:

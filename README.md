@@ -132,17 +132,24 @@ net.create_gmns_links(is_link_polygon=False)
 
 This step will convert the UTDF network to GMNS format and save it to CSV and json files. Specifically, it will save the following files:
 
-> * **nodes.csv** : Contains information about the nodes in the network.
-> * **links.csv** : Contains information about the links in the network.
+> * **node.csv** contains the network nodes.
+> * **link.csv** contains the network links.
 > * **lane.csv**: Contains information about the lanes in the network.
 > * **movement.csv:** Contains information about movements on the network.
-> * **signal.json** : Contains information about the signals of each signalized intersection in the network.
+> * **signals.json** and **signal.json** contain identical per-intersection signal data.
+> * **signal_controller.csv**, **signal_coordination.csv**, **signal_detector.csv**, **signal_phase_mvmt.csv**, **signal_timing_plan.csv**, and **signal_timing_phase.csv** contain the [GMNS signal tables](https://zephyr-data-specs.github.io/GMNS/#signals).
 > * **utdf_network.csv** : Contains information from the UTDF file regarding the network configuration and settings.
 > * **utdf_nodes.csv** : Contains information from the UTDF file regarding the nodes in the network.
 > * **utdf_links.csv** : Contains information from the UTDF file regarding the links in the network.
 > * **utdf_lanes.csv** : Contains information from the UTDF file regarding the lanes in the network.
 > * **utdf_phases.csv** : Contains information from the UTDF file regarding the phases in the network.
 > * **utdf_timeplans.csv** : Contains information from the UTDF file regarding the time plans in the network.
+
+The four network CSVs include every official GMNS column and retain the UTDF and SUMO extension columns. Empty tables still have headers. Link `length` is in kilometers, `free_speed` is in kilometers per hour, and lane widths and node elevations are in meters.
+
+`lane_num` follows the GMNS left-to-right convention. `sumo_lane_index` and the movement index lists retain the SUMO indices. Link `lanes` is the permanent motor-vehicle lane count, and `total_lanes` includes turn pockets. [GMNS network table specifications](https://zephyr-data-specs.github.io/GMNS/#specification-tables)
+
+The combined UTDF export supplies a timing snapshot, so each controller's timing plan applies all day. Detector distances are in meters and reference the exported links and lanes. Detector and coordination CSVs contain headers when the input supplies no applicable records.
 
 ```python
 # Convert UTDF network to GMNS format (CSV and JSON files)

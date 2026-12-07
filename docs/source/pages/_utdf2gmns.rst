@@ -4,13 +4,29 @@ UTDF To GMNS Format
 
 Convert UTDF files to GMNS format.
 This script converts UTDF files to GMNS format. It reads the UTDF file, extracts the relevant data, and writes it to GMNS format files.
-The resulting GMNS files are saved in the same directory as the input UTDF file.
+The resulting GMNS files are saved in an ``utdf_to_gmns`` folder beside the input by default.
 
     - node.csv
 
     - link.csv
 
-    - signal.json
+    - lane.csv
+
+    - movement.csv
+
+    - signals.json and signal.json (identical per-intersection signal data)
+
+    - signal_controller.csv
+
+    - signal_coordination.csv
+
+    - signal_detector.csv
+
+    - signal_phase_mvmt.csv
+
+    - signal_timing_plan.csv
+
+    - signal_timing_phase.csv
 
     - utdf_nodes.csv
 
@@ -23,6 +39,25 @@ The resulting GMNS files are saved in the same directory as the input UTDF file.
     - utdf_phases.csv
 
     - utdf_timeplans.csv
+
+The four network tables contain all official GMNS columns followed by extension
+columns. Unavailable optional values are blank. Every table includes its headers
+even when it has no rows. Coordinates are longitude and latitude. ``length`` is
+in kilometers, ``free_speed`` is in kilometers per hour, and ``z_coord`` and
+``width`` are in meters. ``length_m`` and ``free_speed_mps`` retain the original
+length and speed extensions.
+
+Lane numbers increase from left to right. The leftmost through lane is 1, and
+dedicated left-turn and U-turn lanes use negative numbers. ``sumo_lane_index``
+retains each lane's right-to-left SUMO index. The movement lane bounds use GMNS
+lane numbers when the lanes form a contiguous range. The extension index lists
+retain all movement lane indices. ``lanes`` counts permanent lanes, and
+``total_lanes`` includes added turn pockets.
+
+The `GMNS signal tables <https://zephyr-data-specs.github.io/GMNS/#signals>`_
+use seconds for timings and meters for detector distances. The timing snapshot is
+exported as one all-day plan per controller. Detector lanes use the lane numbers
+in ``lane.csv``. Tables are written with headers even when no rows are available.
 
 GMNS Link Generation
 ====================

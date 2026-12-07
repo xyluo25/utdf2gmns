@@ -115,8 +115,8 @@ def read_UTDF(path_utdf: str) -> dict:
                 columns={last_col_name: last_col_name.replace("\n", "")})
 
             # drop the column with empty string
-            df_table_name = df_table_name.drop(
-                columns=[""], axis=1) if "" in df_table_name.columns else df_table_name
+            if "" in df_table_name.columns:
+                df_table_name = df_table_name.drop(columns="")
 
             utdf_dict_data[table_name] = df_table_name
         except Exception as e:

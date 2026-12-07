@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased - 2026-12-07
+
+### Added
+
+- Export all six official GMNS signal CSVs from `UTDF2GMNS.utdf_to_gmns()` and write identical per-node signal data to `signals.json` and `signal.json`. The signal CSVs share controller timing across intersections and reference exported movements, detector links, and lanes. A combined UTDF snapshot becomes one all-day timing plan per controller. Detector distances are expressed in meters.
+- Added the exporter in `utdf2gmns/func_lib/gmns/generate_gmns_signals.py` and connected it in `utdf2gmns/_utdf2gmns.py`. Updated `README.md`, `docs/source/pages/_utdf2gmns.rst`, and `docs/source/pages/quick_start.rst` with the output files and defaults.
+
+### Fixed
+
+- Read phase timing by record name in `utdf2gmns/func_lib/sumo/signal_intersections.py` so sparse or reordered controller rows retain their correct values. Clean padded UTDF headers in `utdf2gmns/func_lib/utdf/read_utdf.py` so blank trailing columns and invalid rows are removed during loading.
+
+### Validation
+
+- All 58 tests pass, including updated loader coverage in `tests/test_UTDF2GMNS_class.py` and signal-table coverage for shared controllers, timing and coordination, protected and permitted movements, right turns on red, split-link detectors, and empty exports in `tests/test_gmns_turn_bay.py`.
+- All six CSV headers match the published GMNS schemas. End-to-end exports for Bullhead City, Chattanooga, Tempe, Phoenix AM, and Grand Avenue AM passed signal primary key and reference checks. The Tempe export contains 227 controllers, 1,082 timing phases, and 1,942 detector records.
+- The strict Sphinx HTML build and `git diff --check` pass. Ruff checks pass on the signal generator, signal parser, UTDF reader, and GMNS signal tests. Existing unused imports in the conversion class and an unused variable in a class test still produce Ruff findings.
+
+### Network CSV exports
+
+- `utdf2gmns/func_lib/gmns/generate_lane_movement.py` writes every official GMNS node, link, lane, and movement column before the extension columns. All four files keep their headers when empty. Source values populate supported fields, including link direction, street name, grade, length, and free-flow speed.
+- GMNS lane numbers increase from left to right and use negative numbers for dedicated left-turn and U-turn lanes. Movement lane ranges and detector lane references use those numbers. `sumo_lane_index`, lane IDs, and movement index lists retain the SUMO indexing. `lanes` counts permanent lanes and `total_lanes` includes added pockets, including on approaches exported without a split.
+- `utdf2gmns/func_lib/gmns/generate_gmns_signals.py` maps detector lanes through the exported lane table. `README.md` and `docs/source/pages/_utdf2gmns.rst` document the fields and units. `tests/test_gmns_turn_bay.py` covers schema headers, lane order, turn-pocket counts, movement and detector references, and empty exports.
+- Fresh Bullhead City, Chattanooga, and Tempe exports matched all 54 official columns across the four network tables. Header, primary key, topology, lane range, permanent-lane count, and detector-reference checks passed. Tempe excluded added pockets from the permanent count on 726 links.
+- The strict Sphinx build passed. The full test run had 59 passes and two existing JSON assertions that failed because the current workspace has signal JSON writing disabled.
+
 ## Unreleased - 2026-10-31
 
 ### Branch synchronization

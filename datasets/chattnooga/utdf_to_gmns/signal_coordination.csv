@@ -1,0 +1,9 @@
+coordination_id,timing_plan_id,controller_id,coord_contr_id,coord_phase,coord_ref_to,offset
+2,2,2,,2,begin_of_green,70.0
+4,4,4,,2,begin_of_green,16.0
+8,8,8,,2,begin_of_green,3.0
+11,11,11,,2,begin_of_green,12.0
+16,16,16,,6,begin_of_green,0.0
+19,19,19,,2,begin_of_green,32.0
+22,22,22,,2,begin_of_green,1.0
+33,33,33,,2,begin_of_green,9.0

@@ -79,9 +79,12 @@ Save GMNS Network (:ref:`UTDF To GMNS Format`)
 This step will convert the UTDF network to GMNS format and save it to CSV and json files.
 Specifically, it will save the following files:
 
-* **nodes.csv**: Contains information about the nodes in the network.
-* **links.csv**: Contains information about the links in the network.
-* **signal.json**: Contains information about the signals of each signalized intersection in the network.
+* **node.csv** contains the network nodes.
+* **link.csv** contains the network links.
+* **lane.csv** contains the lanes for each link.
+* **movement.csv** contains the turning movements.
+* **signals.json** and **signal.json** contain identical per-intersection signal data.
+* The GMNS signal CSVs contain controllers, coordination, detectors, phase movements, timing plans, and timing phases. See :ref:`UTDF To GMNS Format` for the file list and units.
 * **utdf_network.csv**: Contains information from the UTDF file regarding the network configuration and settings.
 * **utdf_nodes.csv**: Contains information from the UTDF file regarding the nodes in the network.
 * **utdf_links.csv**: Contains information from the UTDF file regarding the links in the network.

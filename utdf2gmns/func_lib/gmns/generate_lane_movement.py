@@ -10,15 +10,19 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Iterable
 from typing import Any
 
 import pandas as pd
 
-from utdf2gmns.func_lib.gmns.geocoding_Links import cvt_utm_to_lonlat
+from utdf2gmns.func_lib.gmns.geocoding_Links import cvt_link_df_to_dict, cvt_utm_to_lonlat
 from utdf2gmns.func_lib.sumo.gmns2sumo import (
     TURN_TYPE_TO_SUMO_DIR,
     _build_sumo_edge_profile_dict,
     _calculate_turn_bay_node_coord,
+    _collect_signalized_node_ids_from_timeplans,
+    _convert_distance_to_meters,
+    _extract_number,
     _format_xml_number,
     _get_profile_shape_points,
     _normalize_node_id,
@@ -39,6 +43,56 @@ TURN_TYPE_TO_GMNS_TYPE = {
 }
 DEFAULT_LANE_WIDTH_FEET = 12.0
 DEFAULT_LANE_WIDTH_METERS = 3.6
+
+# GMNS 0.96 network-table schemas: https://zephyr-data-specs.github.io/GMNS/spec/
+GMNS_NETWORK_COLUMNS = {
+    "node": ("node_id", "name", "x_coord", "y_coord", "z_coord", "node_type", "ctrl_type", "zone_id", "parent_node_id"),
+    "link": (
+        "link_id", "name", "from_node_id", "to_node_id", "directed", "geometry_id", "geometry",
+        "parent_link_id", "dir_flag", "length", "grade", "facility_type", "capacity", "free_speed",
+        "lanes", "bike_facility", "ped_facility", "parking", "allowed_uses", "toll", "jurisdiction", "row_width",
+    ),
+    "lane": ("lane_id", "link_id", "lane_num", "allowed_uses", "r_barrier", "l_barrier", "width"),
+    "movement": (
+        "mvmt_id", "node_id", "name", "ib_link_id", "start_ib_lane", "end_ib_lane", "ob_link_id",
+        "start_ob_lane", "end_ob_lane", "type", "penalty", "capacity", "ctrl_type", "mvmt_code", "allowed_uses", "geometry",
+    ),
+}
+
+NETWORK_EXTENSION_COLUMNS = {
+    "node": (
+        "INTID", "TYPE", "X", "Y", "Z", "DESCRIPTION", "CBD", "Inside Radius", "Outside Radius",
+        "Roundabout Lanes", "Circle Speed", "INTID_base", "TYPE_DESC", "is_turn_bay_node", "main_link_id",
+    ),
+    "link": ("length_m", "free_speed_mps", "main_link_id", "is_turn_bay_link", "total_lanes"),
+    "lane": (
+        "length_m", "speed_mps", "geometry", "type", "movement_name", "mvmt_id", "up_node", "dest_node",
+        "volume", "numDetects", "is_turn_bay_lane", "is_added_turn_bay_lane", "sumo_lane_index",
+    ),
+    "movement": (
+        "movement_name", "num_lanes", "volume", "ib_lane_indices", "ob_lane_indices", "sumo_dir",
+        "turning_speed_mps", "is_turn_bay_connector", "control",
+    ),
+}
+
+MOVEMENT_LANE_COLUMNS = ("start_ib_lane", "end_ib_lane", "start_ob_lane", "end_ob_lane")
+GMNS_MOVEMENT_CODE = re.compile(r"[NSEW][EWB][RLT][0-9]?")
+
+
+def _write_gmns_table(
+    rows: Iterable[dict[str, Any]],
+    filename: str,
+    table: str,
+    id_columns: tuple[str, ...],
+    integer_columns: tuple[str, ...] = (),
+) -> bool:
+    """Write the official and extension columns, including for empty tables."""
+    frame = pd.DataFrame(rows)
+    columns = GMNS_NETWORK_COLUMNS[table] + NETWORK_EXTENSION_COLUMNS[table]
+    extra_columns = [column for column in frame.columns if column not in columns]
+    column_types = dict.fromkeys(id_columns, "string") | dict.fromkeys(integer_columns, "Int64")
+    frame.reindex(columns=[*columns, *extra_columns]).astype(column_types).to_csv(filename, index=False)
+    return True
 
 
 def _format_number(value: float | int | None) -> float | str:
@@ -234,37 +288,25 @@ def _get_profile_segment_records(profile: dict, network_nodes: dict,
                                  lane_width_meters: float) -> list[dict[str, Any]]:
     """Return the GMNS link segment rows represented by one SUMO edge profile."""
     shape_points = _get_profile_shape_points(profile, network_nodes, net_unit)
-
-    if not profile["has_turn_bay"]:
-        return [{
-            "link_id": profile["main_edge_id"],
-            "from_node_id": profile["from_node"],
-            "to_node_id": profile["to_node"],
-            "lanes": profile["stop_lane_count"],
-            "length_m": _shape_length_meters(shape_points) or profile["length_m"],
-            "free_speed_mps": profile["speed_mps"],
-            "geometry": _build_polygon_geometry(
-                shape_points,
-                profile["stop_lane_count"],
-                lane_width_meters,
-            ),
-            "_shape_points": shape_points,
-            "main_link_id": profile["main_edge_id"],
-            "is_turn_bay_link": False,
-        }]
-
-    bay_node_coord = _calculate_turn_bay_node_coord(profile, network_nodes, net_unit)
+    stop_lane_count = profile["stop_lane_count"]
+    pocket_lane_count = sum(slot["is_added_turn_bay_lane"] for slot in profile["stop_lane_slots"])
+    permanent_lane_count = stop_lane_count - pocket_lane_count
+    bay_node_coord = (
+        _calculate_turn_bay_node_coord(profile, network_nodes, net_unit)
+        if profile["has_turn_bay"] else None
+    )
     if bay_node_coord is None:
         return [{
             "link_id": profile["main_edge_id"],
             "from_node_id": profile["from_node"],
             "to_node_id": profile["to_node"],
-            "lanes": profile["stop_lane_count"],
+            "lanes": permanent_lane_count,
+            "total_lanes": stop_lane_count,
             "length_m": _shape_length_meters(shape_points) or profile["length_m"],
             "free_speed_mps": profile["speed_mps"],
             "geometry": _build_polygon_geometry(
                 shape_points,
-                profile["stop_lane_count"],
+                stop_lane_count,
                 lane_width_meters,
             ),
             "_shape_points": shape_points,
@@ -292,6 +334,7 @@ def _get_profile_segment_records(profile: dict, network_nodes: dict,
             "from_node_id": profile["from_node"],
             "to_node_id": profile["bay_node_id"],
             "lanes": profile["main_lane_count"],
+            "total_lanes": profile["main_lane_count"],
             "length_m": main_length_m,
             "free_speed_mps": profile["speed_mps"],
             "geometry": _build_polygon_geometry(
@@ -307,12 +350,13 @@ def _get_profile_segment_records(profile: dict, network_nodes: dict,
             "link_id": profile["stop_edge_id"],
             "from_node_id": profile["bay_node_id"],
             "to_node_id": profile["to_node"],
-            "lanes": profile["stop_lane_count"],
+            "lanes": permanent_lane_count,
+            "total_lanes": stop_lane_count,
             "length_m": stop_length_m,
             "free_speed_mps": profile["speed_mps"],
             "geometry": _build_polygon_geometry(
                 stop_shape_points,
-                profile["stop_lane_count"],
+                stop_lane_count,
                 lane_width_meters,
             ),
             "_shape_points": stop_shape_points,
@@ -323,10 +367,12 @@ def _get_profile_segment_records(profile: dict, network_nodes: dict,
 
 
 def _get_profile_segments_by_link_id(utdf_dict: dict,
-                                     net_unit: str | None) -> dict[str, dict[str, Any]]:
+                                     net_unit: str | None,
+                                     edge_profiles: dict | None = None) -> dict[str, dict[str, Any]]:
     """Build link segment records keyed by generated GMNS link id."""
     network_nodes = _get_network_nodes(utdf_dict)
-    edge_profiles = _build_sumo_edge_profile_dict(utdf_dict, net_unit)
+    if edge_profiles is None:
+        edge_profiles = _build_sumo_edge_profile_dict(utdf_dict, net_unit)
     lane_width_meters = _get_lane_width_meters(utdf_dict, net_unit)
     segments_by_link_id = {}
     for edge_id in sorted(edge_profiles):
@@ -340,7 +386,28 @@ def _get_profile_segments_by_link_id(utdf_dict: dict,
     return segments_by_link_id
 
 
-def _build_lane_record(profile: dict, lane_index: int, link_id: str,
+def _gmns_lane_numbers(profile: dict, *, upstream_of_bay: bool = False) -> dict[int, int]:
+    """Map right-to-left SUMO indices to left-to-right GMNS lane numbers."""
+    lane_count = profile["main_lane_count"] if upstream_of_bay else profile["stop_lane_count"]
+    index_field = "main_lane_index" if upstream_of_bay else "index"
+    left_turn_boundary = min(
+        (slot[index_field] for slot in profile["stop_lane_slots"]
+         if slot["turn_type"] in {"L", "U"} and not (upstream_of_bay and slot["is_added_turn_bay_lane"])),
+        default=lane_count,
+    )
+    if max(left_turn_boundary, lane_count - left_turn_boundary) > 10:
+        link_id = profile["main_edge_id"] if upstream_of_bay else profile["stop_edge_id"]
+        raise ValueError(f"Link {link_id} needs lane numbers outside the GMNS range -10 to 10.")
+
+    # Lane 0 is reserved for the centerline. Dedicated left and U-turn lanes use negative numbers.
+    return {
+        lane_index: (left_turn_boundary - lane_index if lane_index < left_turn_boundary
+                     else left_turn_boundary - lane_index - 1)
+        for lane_index in range(lane_count)
+    }
+
+
+def _build_lane_record(profile: dict, lane_index: int, lane_num: int, link_id: str,
                        lane_length_m: float | None, lane_speed_mps: float | None,
                        lane_count: int, shape_points: list[tuple[float, float]] | None,
                        lane_width_meters: float,
@@ -364,7 +431,9 @@ def _build_lane_record(profile: dict, lane_index: int, link_id: str,
     return {
         "lane_id": f"{link_id}_{lane_index}",
         "link_id": link_id,
-        "lane_num": lane_index,
+        "lane_num": lane_num,
+        "sumo_lane_index": lane_index,
+        "width": _format_number(lane_width_meters) if math.isfinite(lane_width_meters) and lane_width_meters >= 0 else None,
         "length_m": _format_number(lane_length_m),
         "speed_mps": _format_number(lane_speed_mps),
         "geometry": _build_polygon_geometry(
@@ -390,6 +459,7 @@ def generate_gmns_node(utdf_dict: dict, filename: str = "node.csv",
     """Generate ``node.csv`` with original intersections and turn-bay nodes."""
     network_nodes = _get_network_nodes(utdf_dict)
     edge_profiles = _build_sumo_edge_profile_dict(utdf_dict, net_unit)
+    signalized_nodes = _collect_signalized_node_ids_from_timeplans(utdf_dict.get("Timeplans"))
 
     node_rows = []
     existing_node_ids = set()
@@ -400,7 +470,11 @@ def generate_gmns_node(utdf_dict: dict, filename: str = "node.csv",
             continue
         node_row["node_id"] = normalized_node_id
         node_row["INTID"] = normalized_node_id
-        node_row["node_type"] = node_row.get("TYPE_DESC", "")
+        node_row.setdefault("name", node_row.get("DESCRIPTION"))
+        node_row.setdefault("z_coord", _format_number(_convert_distance_to_meters(node_row.get("Z"), net_unit)))
+        node_row.setdefault("node_type", node_row.get("TYPE_DESC", ""))
+        if normalized_node_id in signalized_nodes or node_row.get("TYPE_DESC") == "Signalized":
+            node_row.setdefault("ctrl_type", "signal")
         node_row["is_turn_bay_node"] = False
         node_rows.append(node_row)
         existing_node_ids.add(normalized_node_id)
@@ -420,51 +494,47 @@ def generate_gmns_node(utdf_dict: dict, filename: str = "node.csv",
             "x_coord": bay_node_coord[0],
             "y_coord": bay_node_coord[1],
             "node_type": "Turn Bay",
+            "ctrl_type": "no_control",
             "TYPE_DESC": "Turn Bay",
             "is_turn_bay_node": True,
             "main_link_id": profile["main_edge_id"],
         })
         existing_node_ids.add(profile["bay_node_id"])
 
-    df_node = pd.DataFrame(node_rows)
-    front_cols = ["node_id", "x_coord", "y_coord", "node_type"]
-    other_cols = [column for column in df_node.columns if column not in front_cols]
-    df_node = df_node[front_cols + other_cols]
-    df_node["node_id"] = df_node["node_id"].astype("string")
-    if "INTID" in df_node.columns:
-        df_node["INTID"] = df_node["INTID"].astype("string")
-    df_node.to_csv(filename, index=False)
-    return True
+    return _write_gmns_table(node_rows, filename, "node", ("node_id", "INTID"))
 
 
 def generate_gmns_link(utdf_dict: dict, filename: str = "link.csv",
                        net_unit: str | None = None) -> bool:
     """Generate ``link.csv`` using the same turn-bay split as SUMO export."""
     segments_by_link_id = _get_profile_segments_by_link_id(utdf_dict, net_unit)
-    df_link = pd.DataFrame(segments_by_link_id.values())
-    if df_link.empty:
-        df_link.to_csv(filename, index=False)
-        return True
+    links = utdf_dict["Links"]
+    metadata_rows = links[links["RECORDNAME"].isin(("Up ID", "Name", "Grade"))]
+    link_metadata = {
+        f"{up_node_id}_{_normalize_node_id(node_id)}": link_data
+        for node_id, approaches in cvt_link_df_to_dict(metadata_rows).items()
+        for link_data in approaches.values()
+        if (up_node_id := _normalize_node_id(link_data.get("Up ID")))
+    }
+    for link in segments_by_link_id.values():
+        metadata = link_metadata.get(link["main_link_id"], {})
+        length_m = link["length_m"]
+        speed_mps = link["free_speed_mps"]
+        grade = _extract_number(metadata.get("Grade"))
+        link.update(
+            name=metadata.get("Name"),
+            directed=True,
+            length=_format_number(length_m / 1000) if length_m is not None and length_m >= 0 else None,
+            free_speed=_format_number(speed_mps * 3.6) if speed_mps is not None and 0 <= speed_mps <= 200 / 3.6 else None,
+            grade=grade if grade is not None and -100 <= grade <= 100 else None,
+            length_m=_format_number(length_m),
+            free_speed_mps=_format_number(speed_mps),
+        )
+        del link["_shape_points"]
 
-    df_link["length_m"] = df_link["length_m"].map(_format_number)
-    df_link["free_speed_mps"] = df_link["free_speed_mps"].map(_format_number)
-    df_link = df_link.drop(columns=["_shape_points"], errors="ignore")
-    for id_column in ["link_id", "from_node_id", "to_node_id", "main_link_id"]:
-        if id_column in df_link.columns:
-            df_link[id_column] = df_link[id_column].astype("string")
-    front_cols = [
-        "link_id",
-        "from_node_id",
-        "to_node_id",
-        "lanes",
-        "length_m",
-        "free_speed_mps",
-        "geometry",
-    ]
-    other_cols = [column for column in df_link.columns if column not in front_cols]
-    df_link = df_link[front_cols + other_cols]
-    df_link.to_csv(filename, index=False)
-    return True
+    return _write_gmns_table(
+        segments_by_link_id.values(), filename, "link", ("link_id", "from_node_id", "to_node_id", "main_link_id"),
+    )
 
 
 def generate_lane_lookup_dict(utdf_dict: dict, net_unit: str | None = None) -> dict:
@@ -493,10 +563,11 @@ def generate_lane_lookup_dict(utdf_dict: dict, net_unit: str | None = None) -> d
         )
         if has_written_turn_bay:
             main_segment = segments[profile["main_edge_id"]]
-            for lane_index in range(profile["main_lane_count"]):
+            for lane_index, lane_num in _gmns_lane_numbers(profile, upstream_of_bay=True).items():
                 lane_record = _build_lane_record(
                     profile,
                     lane_index,
+                    lane_num,
                     profile["main_edge_id"],
                     main_segment["length_m"],
                     profile["speed_mps"],
@@ -506,28 +577,15 @@ def generate_lane_lookup_dict(utdf_dict: dict, net_unit: str | None = None) -> d
                 )
                 lane_lookup_dict[lane_record["lane_id"]] = lane_record
 
-            stop_segment = segments[profile["stop_edge_id"]]
-            for lane_slot in profile["stop_lane_slots"]:
-                lane_record = _build_lane_record(
-                    profile,
-                    lane_slot["index"],
-                    profile["stop_edge_id"],
-                    stop_segment["length_m"],
-                    profile["speed_mps"],
-                    profile["stop_lane_count"],
-                    stop_segment.get("_shape_points"),
-                    lane_width_meters,
-                    lane_slot,
-                )
-                lane_lookup_dict[lane_record["lane_id"]] = lane_record
-            continue
-
-        segment = segments[profile["main_edge_id"]]
+        stop_link_id = profile["stop_edge_id"] if has_written_turn_bay else profile["main_edge_id"]
+        segment = segments[stop_link_id]
+        lane_numbers = _gmns_lane_numbers(profile)
         for lane_slot in profile["stop_lane_slots"]:
             lane_record = _build_lane_record(
                 profile,
                 lane_slot["index"],
-                profile["main_edge_id"],
+                lane_numbers[lane_slot["index"]],
+                stop_link_id,
                 segment["length_m"],
                 profile["speed_mps"],
                 profile["stop_lane_count"],
@@ -549,32 +607,39 @@ def generate_gmns_lane(utdf_dict: dict, filename: str = "lane.csv",
                        net_unit: str | None = None) -> bool:
     """Generate ``lane.csv`` using real through lanes plus short turn-bay lanes."""
     lanes_dict = generate_lane_lookup_dict(utdf_dict, net_unit=net_unit)
-    df_lane = pd.DataFrame(lanes_dict.values())
-    if df_lane.empty:
-        df_lane.to_csv(filename, index=False)
-        return True
-
-    for id_column in ["lane_id", "link_id", "mvmt_id", "up_node", "dest_node"]:
-        if id_column in df_lane.columns:
-            df_lane[id_column] = df_lane[id_column].astype("string")
-    front_cols = [
-        "lane_id",
-        "link_id",
-        "lane_num",
-        "length_m",
-        "speed_mps",
-        "geometry",
-        "type",
-        "movement_name",
-        "mvmt_id",
-    ]
-    other_cols = [column for column in df_lane.columns if column not in front_cols]
-    df_lane = df_lane[front_cols + other_cols]
-    df_lane.to_csv(filename, index=False)
-    return True
+    return _write_gmns_table(
+        lanes_dict.values(), filename, "lane", ("lane_id", "link_id", "mvmt_id", "up_node", "dest_node"),
+    )
 
 
-def _build_turn_bay_connector_movement(profile: dict) -> dict[str, Any]:
+def _movement_lane_range(indices: list[int], lane_numbers: dict[int, int]) -> tuple[int | None, int | None]:
+    """Return the GMNS bounds for a single lane or a contiguous lane group."""
+    inner_index = max(indices)
+    outer_index = min(indices)
+    if inner_index - outer_index + 1 != len(set(indices)):
+        # Keep the exact index list in the extension when it cannot be expressed as a range.
+        return None, None
+    return lane_numbers[inner_index], lane_numbers[outer_index] if inner_index != outer_index else None
+
+
+def _movement_lane_fields(
+    inbound_indices: list[int], outbound_indices: list[int],
+    inbound_numbers: dict[int, int], outbound_numbers: dict[int, int],
+) -> dict[str, int | str | None]:
+    """Keep both GMNS lane ranges and the original SUMO index lists."""
+    start_inbound, end_inbound = _movement_lane_range(inbound_indices, inbound_numbers)
+    start_outbound, end_outbound = _movement_lane_range(outbound_indices, outbound_numbers)
+    return {
+        "start_ib_lane": start_inbound,
+        "end_ib_lane": end_inbound,
+        "start_ob_lane": start_outbound,
+        "end_ob_lane": end_outbound,
+        "ib_lane_indices": _format_csv_list(inbound_indices),
+        "ob_lane_indices": _format_csv_list(outbound_indices),
+    }
+
+
+def _build_turn_bay_connector_movement(profile: dict, lane_numbers_by_link: dict[str, dict[int, int]]) -> dict[str, Any]:
     """Create the free connector movement from an upstream link into a bay link."""
     inbound_lane_indices = [
         lane_slot["main_lane_index"]
@@ -584,18 +649,24 @@ def _build_turn_bay_connector_movement(profile: dict) -> dict[str, Any]:
         lane_slot["index"]
         for lane_slot in profile["stop_lane_slots"]
     ]
+    main_link_id = profile["main_edge_id"]
+    bay_link_id = profile["stop_edge_id"]
 
     return {
-        "mvmt_id": f"{profile['main_edge_id']}_to_{profile['stop_edge_id']}",
+        "mvmt_id": f"{main_link_id}_to_{bay_link_id}",
         "node_id": profile["bay_node_id"],
-        "ib_link_id": profile["main_edge_id"],
-        "ob_link_id": profile["stop_edge_id"],
+        "name": "Turn Bay Connector",
+        "ib_link_id": main_link_id,
+        "ob_link_id": bay_link_id,
         "type": "thru",
+        "ctrl_type": "no_control",
         "movement_name": "TURN_BAY_CONNECTOR",
         "num_lanes": len(outbound_lane_indices),
         "volume": 0,
-        "ib_lane_indices": _format_csv_list(inbound_lane_indices),
-        "ob_lane_indices": _format_csv_list(outbound_lane_indices),
+        **_movement_lane_fields(
+            inbound_lane_indices, outbound_lane_indices,
+            lane_numbers_by_link[main_link_id], lane_numbers_by_link[bay_link_id],
+        ),
         "sumo_dir": "s",
         "is_turn_bay_connector": True,
         "control": "free",
@@ -604,7 +675,8 @@ def _build_turn_bay_connector_movement(profile: dict) -> dict[str, Any]:
 
 def _build_intersection_movement(profile: dict, target_profile: dict,
                                  movement: dict,
-                                 inbound_link_id: str) -> dict[str, Any] | None:
+                                 inbound_link_id: str,
+                                 lane_numbers_by_link: dict[str, dict[int, int]]) -> dict[str, Any] | None:
     """Create one GMNS movement row from an intersection turning movement."""
     source_lane_indices = _source_lane_indices_for_movement(profile, movement)
     if not source_lane_indices:
@@ -624,18 +696,23 @@ def _build_intersection_movement(profile: dict, target_profile: dict,
         f"{movement['up_node']}_{movement['intersection_node']}_"
         f"{movement['dest_node']}_{movement_name}"
     )
+    outbound_link_id = target_profile["main_edge_id"]
 
     return {
         "mvmt_id": movement_id,
         "node_id": movement["intersection_node"],
+        "name": movement_name,
         "ib_link_id": inbound_link_id,
-        "ob_link_id": target_profile["main_edge_id"],
+        "ob_link_id": outbound_link_id,
         "type": TURN_TYPE_TO_GMNS_TYPE.get(movement["turn_type"], "invalid"),
+        "mvmt_code": movement_name if GMNS_MOVEMENT_CODE.fullmatch(movement_name) else None,
         "movement_name": movement_name,
         "num_lanes": len(source_lane_indices),
         "volume": movement.get("volume") or 0,
-        "ib_lane_indices": _format_csv_list(source_lane_indices),
-        "ob_lane_indices": _format_csv_list(target_lane_indices),
+        **_movement_lane_fields(
+            source_lane_indices, target_lane_indices,
+            lane_numbers_by_link[inbound_link_id], lane_numbers_by_link[outbound_link_id],
+        ),
         "sumo_dir": TURN_TYPE_TO_SUMO_DIR.get(movement["turn_type"], ""),
         "turning_speed_mps": _format_number(movement.get("turning_speed_mps")),
         "is_turn_bay_connector": False,
@@ -650,19 +727,24 @@ def generate_gmns_movement(utdf_dict: dict, filename: str = "movement.csv",
         raise ValueError("Could not get Lane data from utdf_dict.")
 
     edge_profiles = _build_sumo_edge_profile_dict(utdf_dict, net_unit)
-    segments_by_link_id = _get_profile_segments_by_link_id(utdf_dict, net_unit)
+    segments_by_link_id = _get_profile_segments_by_link_id(utdf_dict, net_unit, edge_profiles)
+    bay_link_ids = {link_id for link_id, segment in segments_by_link_id.items() if segment["is_turn_bay_link"]}
+    lane_numbers_by_link = {}
+    for profile in edge_profiles.values():
+        has_written_turn_bay = profile["stop_edge_id"] in bay_link_ids
+        lane_numbers_by_link[profile["main_edge_id"]] = _gmns_lane_numbers(profile, upstream_of_bay=has_written_turn_bay)
+        if has_written_turn_bay:
+            lane_numbers_by_link[profile["stop_edge_id"]] = _gmns_lane_numbers(profile)
+
     movement_rows = []
 
     for edge_id in sorted(edge_profiles):
         profile = edge_profiles[edge_id]
-        has_written_turn_bay = (
-            profile["has_turn_bay"]
-            and profile["stop_edge_id"] in segments_by_link_id
-        )
+        has_written_turn_bay = profile["stop_edge_id"] in bay_link_ids
         inbound_link_id = profile["stop_edge_id"] if has_written_turn_bay else profile["main_edge_id"]
 
         if has_written_turn_bay:
-            movement_rows.append(_build_turn_bay_connector_movement(profile))
+            movement_rows.append(_build_turn_bay_connector_movement(profile, lane_numbers_by_link))
 
         for movement in profile["movements"]:
             if not movement["dest_node"]:
@@ -678,31 +760,11 @@ def generate_gmns_movement(utdf_dict: dict, filename: str = "movement.csv",
                 target_profile,
                 movement,
                 inbound_link_id,
+                lane_numbers_by_link,
             )
             if movement_row is not None:
                 movement_rows.append(movement_row)
 
-    df_movement = pd.DataFrame(movement_rows)
-    if df_movement.empty:
-        df_movement.to_csv(filename, index=False)
-        return True
-
-    for id_column in ["mvmt_id", "node_id", "ib_link_id", "ob_link_id"]:
-        if id_column in df_movement.columns:
-            df_movement[id_column] = df_movement[id_column].astype("string")
-    front_cols = [
-        "mvmt_id",
-        "node_id",
-        "ib_link_id",
-        "ob_link_id",
-        "type",
-        "movement_name",
-        "num_lanes",
-        "volume",
-        "ib_lane_indices",
-        "ob_lane_indices",
-    ]
-    other_cols = [column for column in df_movement.columns if column not in front_cols]
-    df_movement = df_movement[front_cols + other_cols]
-    df_movement.to_csv(filename, index=False)
-    return True
+    return _write_gmns_table(
+        movement_rows, filename, "movement", ("mvmt_id", "node_id", "ib_link_id", "ob_link_id"), MOVEMENT_LANE_COLUMNS,
+    )

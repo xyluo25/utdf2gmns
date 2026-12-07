@@ -1,0 +1,111 @@
+mvmt_id,node_id,name,ib_link_id,start_ib_lane,end_ib_lane,ob_link_id,start_ob_lane,end_ob_lane,type,penalty,capacity,ctrl_type,mvmt_code,allowed_uses,geometry,movement_name,num_lanes,volume,ib_lane_indices,ob_lane_indices,sumo_dir,turning_speed_mps,is_turn_bay_connector,control
+11_22_to_11_22_bay,11_22_bay_node,Turn Bay Connector,11_22,1,4,11_22_bay,-1,4,thru,,,no_control,,,,TURN_BAY_CONNECTOR,5,0.0,"0,1,2,3,3","0,1,2,3,4",s,,True,free
+11_22_23_EBL,22,EBL,11_22_bay,-1,,22_23,1,,left,,,,EBL,,,EBL,1,22.0,4,0,l,6.7056,False,
+11_22_19_EBT,22,EBT,11_22_bay,1,2,22_19,1,2,thru,,,,EBT,,,EBT,2,1201.0,"2,3","0,1",s,26.8224,False,
+11_22_24_EBR,22,EBR,11_22_bay,3,4,22_24,1,2,right,,,,EBR,,,EBR,2,118.0,"0,1","0,1",r,4.02336,False,
+11_8_to_11_8_bay,11_8_bay_node,Turn Bay Connector,11_8,-1,2,11_8_bay,-2,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,4,0.0,"0,1,2,2","0,1,2,3",s,,True,free
+11_8_10_WBL,8,WBL,11_8_bay,-2,-1,8_10,1,2,left,,,,WBL,,,WBL,2,470.0,"2,3","1,0",l,6.7056,False,
+11_8_4_WBT,8,WBT,11_8_bay,1,2,8_4,1,2,thru,,,,WBT,,,WBT,2,745.0,"0,1","0,1",s,26.8224,False,
+13_11_to_13_11_bay,13_11_bay_node,Turn Bay Connector,13_11,-1,1,13_11_bay,-1,3,thru,,,no_control,,,,TURN_BAY_CONNECTOR,4,0.0,"0,0,0,1","0,1,2,3",s,,True,free
+13_11_8_NEL2,11,NEL2,13_11_bay,-1,,11_8,1,,left,,,,NEL2,,,NEL2,1,207.0,3,1,l,6.7056,False,
+13_11_22_NER,11,NER,13_11_bay,1,3,11_22,1,2,right,,,,NER,,,NER,3,495.0,"0,1,2","2,2,3",r,4.02336,False,
+14_2_to_14_2_bay,14_2_bay_node,Turn Bay Connector,14_2,1,,14_2_bay,-1,1,thru,,,no_control,,,,TURN_BAY_CONNECTOR,2,0.0,"0,0","0,1",s,,True,free
+14_2_3_NBL,2,NBL,14_2_bay,-1,,2_3,1,,left,,,,NBL,,,NBL,1,118.0,1,1,l,6.7056,False,
+14_2_1_NBT,2,NBT,14_2_bay,1,,2_1,1,,thru,,,,NBT,,,NBT,1,140.0,0,0,s,26.8224,False,
+14_2_33_NBR,2,NBR,14_2_bay,1,,2_33,2,,right,,,,NBR,,,NBR,1,17.0,0,0,r,4.02336,False,
+15_16_to_15_16_bay,15_16_bay_node,Turn Bay Connector,15_16,1,2,15_16_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+15_16_18_WBL,16,WBL,15_16_bay,-1,,16_18,1,,left,,,,WBL,,,WBL,1,62.0,2,1,l,6.7056,False,
+15_16_19_WBT,16,WBT,15_16_bay,1,2,16_19,1,2,thru,,,,WBT,,,WBT,2,661.0,"0,1","0,1",s,26.8224,False,
+15_16_17_WBR,16,WBR,15_16_bay,2,,16_17,1,,right,,,,WBR,,,WBR,1,59.0,0,0,r,4.02336,False,
+16_19_to_16_19_bay,16_19_bay_node,Turn Bay Connector,16_19,1,2,16_19_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+16_19_21_WBL,19,WBL,16_19_bay,-1,,19_21,1,,left,,,,WBL,,,WBL,1,8.0,2,0,l,6.7056,False,
+16_19_22_WBT,19,WBT,16_19_bay,1,2,19_22,1,2,thru,,,,WBT,,,WBT,2,1010.0,"0,1","0,1",s,26.8224,False,
+16_19_20_WBR,19,WBR,16_19_bay,2,,19_20,1,,right,,,,WBR,,,WBR,1,35.0,0,0,r,4.02336,False,
+17_16_to_17_16_bay,17_16_bay_node,Turn Bay Connector,17_16,1,2,17_16_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+17_16_15_SBL,16,SBL,17_16_bay,-1,,16_15,1,,left,,,,SBL,,,SBL,1,64.0,2,1,l,6.7056,False,
+17_16_18_SBT,16,SBT,17_16_bay,1,2,16_18,1,2,thru,,,,SBT,,,SBT,2,192.0,"0,1","0,1",s,26.8224,False,
+17_16_19_SBR,16,SBR,17_16_bay,2,,16_19,2,,right,,,,SBR,,,SBR,1,101.0,0,0,r,4.02336,False,
+18_16_to_18_16_bay,18_16_bay_node,Turn Bay Connector,18_16,-1,1,18_16_bay,-2,1,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+18_16_19_NBL,16,NBL,18_16_bay,-2,-1,16_19,1,2,left,,,,NBL,,,NBL,2,250.0,"1,2","1,0",l,6.7056,False,
+18_16_17_NBT,16,NBT,18_16_bay,1,,16_17,1,,thru,,,,NBT,,,NBT,1,112.0,0,0,s,26.8224,False,
+18_16_15_NBR,16,NBR,18_16_bay,1,,16_15,2,,right,,,,NBR,,,NBR,1,25.0,0,0,r,4.02336,False,
+19_16_to_19_16_bay,19_16_bay_node,Turn Bay Connector,19_16,1,2,19_16_bay,-1,3,thru,,,no_control,,,,TURN_BAY_CONNECTOR,4,0.0,"0,0,1,1","0,1,2,3",s,,True,free
+19_16_17_EBL,16,EBL,19_16_bay,-1,,16_17,1,,left,,,,EBL,,,EBL,1,126.0,3,0,l,6.7056,False,
+19_16_15_EBT,16,EBT,19_16_bay,1,2,16_15,1,2,thru,,,,EBT,,,EBT,2,482.0,"1,2","0,1",s,26.8224,False,
+19_16_18_EBR,16,EBR,19_16_bay,3,,16_18,2,,right,,,,EBR,,,EBR,1,387.0,0,0,r,4.02336,False,
+19_22_to_19_22_bay,19_22_bay_node,Turn Bay Connector,19_22,1,2,19_22_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+19_22_24_WBL,22,WBL,19_22_bay,-1,,22_24,1,,left,,,,WBL,,,WBL,1,34.0,2,1,l,6.7056,False,
+19_22_11_WBT,22,WBT,19_22_bay,1,2,22_11,2,3,thru,,,,WBT,,,WBT,2,974.0,"0,1","1,2",s,26.8224,False,
+19_22_23_WBR,22,WBR,19_22_bay,2,,22_23,1,,right,,,,WBR,,,WBR,1,9.0,0,0,r,4.02336,False,
+1_2_to_1_2_bay,1_2_bay_node,Turn Bay Connector,1_2,1,,1_2_bay,-1,1,thru,,,no_control,,,,TURN_BAY_CONNECTOR,2,0.0,"0,0","0,1",s,,True,free
+1_2_33_SBL,2,SBL,1_2_bay,-1,,2_33,1,,left,,,,SBL,,,SBL,1,73.0,1,1,l,6.7056,False,
+1_2_14_SBT,2,SBT,1_2_bay,1,,2_14,1,,thru,,,,SBT,,,SBT,1,188.0,0,0,s,26.8224,False,
+1_2_3_SBR,2,SBR,1_2_bay,1,,2_3,2,,right,,,,SBR,,,SBR,1,256.0,0,0,r,4.02336,False,
+20_19_to_20_19_bay,20_19_bay_node,Turn Bay Connector,20_19,1,,20_19_bay,-1,1,thru,,,no_control,,,,TURN_BAY_CONNECTOR,2,0.0,"0,0","0,1",s,,True,free
+20_19_16_SBL,19,SBL,20_19_bay,-1,,19_16,1,,left,,,,SBL,,,SBL,1,34.0,1,1,l,6.7056,False,
+20_19_21_SBT,19,SBT,20_19_bay,1,,19_21,1,,thru,,,,SBT,,,SBT,1,14.0,0,0,s,26.8224,False,
+20_19_22_SBR,19,SBR,20_19_bay,1,,19_22,2,,right,,,,SBR,,,SBR,1,8.0,0,0,r,4.02336,False,
+21_19_22_NBL,19,NBL,21_19,1,,19_22,1,,left,,,,NBL,,,NBL,1,5.0,1,1,l,6.7056,False,
+21_19_20_NBT,19,NBT,21_19,1,,19_20,1,,thru,,,,NBT,,,NBT,1,1.0,1,0,s,26.8224,False,
+21_19_16_NBR,19,NBR,21_19,2,,19_16,2,,right,,,,NBR,,,NBR,1,5.0,0,0,r,4.02336,False,
+22_11_8_WBT,11,WBT,22_11,1,3,11_8,1,2,thru,,,,WBT,,,WBT,3,1033.0,"1,2,3","0,0,1",s,26.8224,False,
+22_11_12_WBR,11,WBR,22_11,4,,11_12,2,,right,,,,WBR,,,WBR,1,142.0,0,0,r,4.02336,False,
+22_19_to_22_19_bay,22_19_bay_node,Turn Bay Connector,22_19,1,2,22_19_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+22_19_20_EBL,19,EBL,22_19_bay,-1,,19_20,1,,left,,,,EBL,,,EBL,1,152.0,2,0,l,6.7056,False,
+22_19_16_EBT,19,EBT,22_19_bay,1,2,19_16,1,2,thru,,,,EBT,,,EBT,2,1009.0,"0,1","0,1",s,26.8224,False,
+22_19_21_EBR,19,EBR,22_19_bay,2,,19_21,1,,right,,,,EBR,,,EBR,1,9.0,0,0,r,4.02336,False,
+23_22_19_SBL,22,SBL,23_22,-1,,22_19,1,,left,,,,SBL,,,SBL,1,0.0,1,1,l,6.7056,False,
+23_22_24_SBT,22,SBT,23_22,1,,22_24,2,,thru,,,,SBT,,,SBT,1,4.0,0,0,s,26.8224,False,
+23_22_11_SBR,22,SBR,23_22,1,,22_11,3,,right,,,,SBR,,,SBR,1,5.0,0,1,r,4.02336,False,
+24_22_to_24_22_bay,24_22_bay_node,Turn Bay Connector,24_22,-1,1,24_22_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,0,1","0,1,2",s,,True,free
+24_22_11_NBL,22,NBL,24_22_bay,-1,,22_11,1,,left,,,,NBL,,,NBL,1,99.0,2,3,l,6.7056,False,
+24_22_23_NBT,22,NBT,24_22_bay,1,,22_23,1,,thru,,,,NBT,,,NBT,1,14.0,1,0,s,26.8224,False,
+24_22_19_NBR,22,NBR,24_22_bay,2,,22_19,2,,right,,,,NBR,,,NBR,1,18.0,0,0,r,4.02336,False,
+25_33_to_25_33_bay,25_33_bay_node,Turn Bay Connector,25_33,1,2,25_33_bay,-1,4,thru,,,no_control,,,,TURN_BAY_CONNECTOR,5,0.0,"0,0,0,1,1","0,1,2,3,4",s,,True,free
+25_33_2_NEL,33,NEL,25_33_bay,-1,,33_2,1,,left,,,,NEL,,,NEL,1,28.0,4,1,l,6.7056,False,
+25_33_58_NET,33,NET,25_33_bay,1,2,33_58,1,2,thru,,,,NET,,,NET,2,163.0,"2,3","0,1",s,26.8224,False,
+25_33_4_NER,33,NER,25_33_bay,3,4,33_4,1,2,right,,,,NER,,,NER,2,80.0,"0,1","0,1",r,4.02336,False,
+2_33_to_2_33_bay,2_33_bay_node,Turn Bay Connector,2_33,1,2,2_33_bay,-2,3,thru,,,no_control,,,,TURN_BAY_CONNECTOR,5,0.0,"0,0,1,1,1","0,1,2,3,4",s,,True,free
+2_33_58_EBL,33,EBL,2_33_bay,-2,-1,33_58,1,2,left,,,,EBL,,,EBL,2,78.0,"3,4","1,0",l,6.7056,False,
+2_33_4_EBT,33,EBT,2_33_bay,1,2,33_4,1,2,thru,,,,EBT,,,EBT,2,318.0,"1,2","0,1",s,26.8224,False,
+2_33_25_EBR,33,EBR,2_33_bay,3,,33_25,2,,right,,,,EBR,,,EBR,1,13.0,0,0,r,4.02336,False,
+33_2_to_33_2_bay,33_2_bay_node,Turn Bay Connector,33_2,1,2,33_2_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+33_2_14_WBL,2,WBL,33_2_bay,-1,,2_14,1,,left,,,,WBL,,,WBL,1,41.0,2,0,l,6.7056,False,
+33_2_3_WBT,2,WBT,33_2_bay,1,2,2_3,1,2,thru,,,,WBT,,,WBT,2,812.0,"0,1","0,1",s,26.8224,False,
+33_2_1_WBR,2,WBR,33_2_bay,2,,2_1,1,,right,,,,WBR,,,WBR,1,74.0,0,0,r,4.02336,False,
+33_4_to_33_4_bay,33_4_bay_node,Turn Bay Connector,33_4,1,2,33_4_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+33_4_6_EBL,4,EBL,33_4_bay,-1,,4_6,1,,left,,,,EBL,,,EBL,1,35.0,2,0,l,6.7056,False,
+33_4_8_EBT,4,EBT,33_4_bay,1,2,4_8,1,2,thru,,,,EBT,,,EBT,2,453.0,"0,1","0,1",s,26.8224,False,
+33_4_7_EBR,4,EBR,33_4_bay,2,,4_7,1,,right,,,,EBR,,,EBR,1,8.0,0,0,r,4.02336,False,
+3_2_to_3_2_bay,3_2_bay_node,Turn Bay Connector,3_2,1,2,3_2_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+3_2_1_EBL,2,EBL,3_2_bay,-1,,2_1,1,,left,,,,EBL,,,EBL,1,163.0,2,0,l,6.7056,False,
+3_2_33_EBT,2,EBT,3_2_bay,1,2,2_33,1,2,thru,,,,EBT,,,EBT,2,426.0,"0,1","0,1",s,26.8224,False,
+3_2_14_EBR,2,EBR,3_2_bay,2,,2_14,1,,right,,,,EBR,,,EBR,1,66.0,0,0,r,4.02336,False,
+4_33_to_4_33_bay,4_33_bay_node,Turn Bay Connector,4_33,1,2,4_33_bay,-2,3,thru,,,no_control,,,,TURN_BAY_CONNECTOR,5,0.0,"0,0,1,1,1","0,1,2,3,4",s,,True,free
+4_33_25_WBL,33,WBL,4_33_bay,-2,-1,33_25,1,2,left,,,,WBL,,,WBL,2,200.0,"3,4","1,0",l,6.7056,False,
+4_33_2_WBT,33,WBT,4_33_bay,1,2,33_2,1,2,thru,,,,WBT,,,WBT,2,650.0,"1,2","0,1",s,26.8224,False,
+4_33_58_WBR,33,WBR,4_33_bay,3,,33_58,2,,right,,,,WBR,,,WBR,1,100.0,0,0,r,4.02336,False,
+4_8_11_EBT,8,EBT,4_8,1,2,8_11,1,2,thru,,,,EBT,,,EBT,2,477.0,"0,1","0,1",s,26.8224,False,
+4_8_10_EBR,8,EBR,4_8,2,,8_10,2,,right,,,,EBR,,,EBR,1,72.0,0,0,r,4.02336,False,
+58_33_to_58_33_bay,58_33_bay_node,Turn Bay Connector,58_33,1,2,58_33_bay,-1,3,thru,,,no_control,,,,TURN_BAY_CONNECTOR,4,0.0,"0,0,1,1","0,1,2,3",s,,True,free
+58_33_4_SWL,33,SWL,58_33_bay,-1,,33_4,1,,left,,,,SWL,,,SWL,1,78.0,3,1,l,6.7056,False,
+58_33_25_SWT,33,SWT,58_33_bay,1,2,33_25,1,2,thru,,,,SWT,,,SWT,2,372.0,"1,2","0,1",s,26.8224,False,
+58_33_2_SWR,33,SWR,58_33_bay,3,,33_2,2,,right,,,,SWR,,,SWR,1,173.0,0,0,r,4.02336,False,
+6_4_8_SBL,4,SBL,6_4,-1,,4_8,1,,left,,,,SBL,,,SBL,1,99.0,1,1,l,6.7056,False,
+6_4_7_SBT,4,SBT,6_4,1,,4_7,1,,thru,,,,SBT,,,SBT,1,9.0,0,0,s,26.8224,False,
+6_4_33_SBR,4,SBR,6_4,1,,4_33,2,,right,,,,SBR,,,SBR,1,43.0,0,0,r,4.02336,False,
+7_4_to_7_4_bay,7_4_bay_node,Turn Bay Connector,7_4,1,,7_4_bay,1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,2,0.0,"0,0","0,1",s,,True,free
+7_4_33_NBL,4,NBL,7_4_bay,1,,4_33,1,,left,,,,NBL,,,NBL,1,15.0,1,1,l,6.7056,False,
+7_4_6_NBT,4,NBT,7_4_bay,1,,4_6,1,,thru,,,,NBT,,,NBT,1,4.0,1,0,s,26.8224,False,
+7_4_8_NBR,4,NBR,7_4_bay,2,,4_8,2,,right,,,,NBR,,,NBR,1,12.0,0,0,r,4.02336,False,
+8_11_to_8_11_bay,8_11_bay_node,Turn Bay Connector,8_11,1,2,8_11_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+8_11_12_EBL,11,EBL,8_11_bay,-1,,11_12,1,,left,,,,EBL,,,EBL,1,109.0,2,1,l,6.7056,False,
+8_11_22_EBT,11,EBT,8_11_bay,1,2,11_22,1,2,thru,,,,EBT,,,EBT,2,846.0,"0,1","2,3",s,26.8224,False,
+8_4_to_8_4_bay,8_4_bay_node,Turn Bay Connector,8_4,1,2,8_4_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,1,1","0,1,2",s,,True,free
+8_4_7_WBL,4,WBL,8_4_bay,-1,,4_7,1,,left,,,,WBL,,,WBL,1,18.0,2,0,l,6.7056,False,
+8_4_33_WBT,4,WBT,8_4_bay,1,2,4_33,1,2,thru,,,,WBT,,,WBT,2,1054.0,"0,1","0,1",s,26.8224,False,
+8_4_6_WBR,4,WBR,8_4_bay,2,,4_6,1,,right,,,,WBR,,,WBR,1,90.0,0,0,r,4.02336,False,
+9_8_to_9_8_bay,9_8_bay_node,Turn Bay Connector,9_8,-1,1,9_8_bay,-1,2,thru,,,no_control,,,,TURN_BAY_CONNECTOR,3,0.0,"0,0,1","0,1,2",s,,True,free
+9_8_11_SBL,8,SBL,9_8_bay,-1,,8_11,1,,left,,,,SBL,,,SBL,1,536.0,2,1,l,6.7056,False,
+9_8_10_SBT,8,SBT,9_8_bay,1,,8_10,2,,thru,,,,SBT,,,SBT,1,94.0,1,0,s,26.8224,False,
+9_8_4_SBR,8,SBR,9_8_bay,2,,8_4,2,,right,,,,SBR,,,SBR,1,435.0,0,0,r,4.02336,False,

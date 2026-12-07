@@ -38,7 +38,11 @@ class TestUTDF2GMNS:
     def test_valid_utdf_file(self):
 
         net = UTDF2GMNS(utdf_filename=self.dir_datasets / "data_Tempe_network" / "UTDF.csv")
-        assert net is not None
+        for table_name in ("Network", "Nodes", "Links", "Lanes", "Timeplans", "Phases"):
+            table = net._utdf_dict[table_name]
+            assert "" not in table.columns
+            if table_name != "Network":
+                assert table["INTID"].str.isdigit().all()
 
     def test_user_home_utdf_path_is_expanded(self, monkeypatch, tmp_path):
         """UTDF paths starting with '~' should resolve to the home directory."""

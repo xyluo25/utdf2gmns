@@ -7,7 +7,6 @@
 '''
 
 import pandas as pd
-from collections import OrderedDict
 
 
 BLANK_TEXT_VALUES = {"", "nan", "none", "null"}
@@ -61,46 +60,19 @@ def parse_phase(df_phase: pd.DataFrame, int_id: int) -> dict:
         dict: {"D1"" {}, "D2": {}, "D3": {}}
 
     """
-    # get dataframe of the intersection
-    df_phase_id = df_phase[df_phase['INTID'] == str(int_id)]
-    col_names = list(df_phase["RECORDNAME"].unique())
-
-    if 'RECORDNAME' in df_phase_id:
-        del df_phase_id['RECORDNAME']
-    if 'INTID' in df_phase_id:
-        del df_phase_id['INTID']
-
-    phase_info = list(df_phase_id)
-    result = {}
-    for phs in phase_info:
-        signal_data = list(df_phase[phs][(df_phase['RECORDNAME'].isin(col_names)) & (df_phase['INTID'] == str(int_id))])
-        res = dict(zip(col_names, signal_data))
-
-        # save the signal data
-        if res["MinGreen"]:
-            result[phs] = res
-
-    # prepare brp info
-    phs = result.keys()
-
-    brp_phs_mapping = {result[i]['BRP']: i for i in phs}
-    brp_phs_mapping = dict(OrderedDict(sorted(brp_phs_mapping.items())))
-
+    phase_records = df_phase[df_phase["INTID"] == str(int_id)].set_index("RECORDNAME").drop(columns="INTID")
+    # Timing records can be sparse or ordered differently at each controller.
+    result = {
+        phase_name: timings
+        for phase_name, timings in phase_records.to_dict().items()
+        if not _is_blank(timings.get("MinGreen"))
+    }
     brp = {}
-    for brp_info, value in brp_phs_mapping.items():
-        brp_info = str(brp_info)
-        if not brp_info:
-            continue
-
-        info_0 = brp_info[0]
-        info_1 = brp_info[1]
-
-        if info_0 not in brp:
-            brp[info_0] = {info_1: []}
-        elif info_1 not in brp[info_0]:
-            brp[info_0][info_1] = []
-
-        brp[info_0][info_1].append(value)
+    phase_order = sorted(result, key=lambda phase_name: str(result[phase_name].get("BRP", "")))
+    for phase_name in phase_order:
+        brp_info = str(result[phase_name].get("BRP", "")).strip()
+        if len(brp_info) >= 2 and brp_info[:2].isdecimal():
+            brp.setdefault(brp_info[0], {}).setdefault(brp_info[1], []).append(phase_name)
     result['brp_info'] = brp
 
     return result
