@@ -4,14 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "utdf2gmns"
-version = "1.2.6"
-description = "Transform Synchro UTDF files into GMNS, SUMO, and other transportation formats with an easy-to-use Python toolkit for traffic modeling and simulation."
+version = "1.2.7"
+description = "Georeference a Synchro traffic network (UTDF), export its lanes, movements, and signal timings (GMNS), and prepare it for GIS analysis or microsimulation (SUMO)."
 authors = [
     {name = "Xiangyong Luo", email = "luoxiangyong01@gmail.com"},
 ]
 maintainers = [
     {name = "Xiangyong Luo", email = "luoxiangyong01@gmail.com"},
 ]
+
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
