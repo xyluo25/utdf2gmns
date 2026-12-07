@@ -63,6 +63,9 @@ namespaces = false
 [tool.setuptools.package-data]
 "*" = ["*.txt", "*.xls", "*.xlsx", "*.xlsm", "*.csv"]
 
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
 [[tool.uv.index]]
 name = "testpypi"
 url = "https://test.pypi.org/simple/"

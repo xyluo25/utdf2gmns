@@ -1,7 +1,5 @@
 """Regression tests for GMNS turn-bay export consistency."""
 
-import json
-
 import pandas as pd
 import pytest
 from shapely import wkt
@@ -272,8 +270,8 @@ def test_utdf_to_gmns_writes_network_headers_for_empty_tables(tmp_path):
         assert extensions[name] in frame.columns
 
 
-def test_gmns_signal_control_uses_shared_controller_local_lanes(tmp_path):
-    """GMNS signal.json source should match SUMO shared-controller mapping."""
+def test_gmns_signal_control_uses_shared_controller_local_lanes():
+    """Shared controller timing uses the movements of each local intersection."""
     phase_rows = [
         {"RECORDNAME": "BRP", "INTID": "100", "D1": "11"},
         {"RECORDNAME": "MinGreen", "INTID": "100", "D1": "5"},
@@ -305,14 +303,7 @@ def test_gmns_signal_control_uses_shared_controller_local_lanes(tmp_path):
     assert net.create_signal_control()
     assert net.network_signal_control["200"]["D1"]["MinGreen"] == "5"
     assert net.network_signal_control["200"]["D1"]["protected"] == ["NBT"]
-
-    signal_file = tmp_path / "signal.json"
-    with open(signal_file, "w", encoding="utf-8") as file:
-        json.dump(net.network_signal_control, file)
-
-    with open(signal_file, encoding="utf-8") as file:
-        signal_control = json.load(file)
-    assert all(isinstance(node_id, str) for node_id in signal_control)
+    assert all(isinstance(node_id, str) for node_id in net.network_signal_control)
 
 
 def test_utdf_to_gmns_exports_six_linked_signal_tables(tmp_path):
@@ -403,7 +394,8 @@ def test_utdf_to_gmns_exports_six_linked_signal_tables(tmp_path):
     net.network_unit = "feet, mph"
 
     assert net.utdf_to_gmns(output_dir=str(tmp_path), incl_utdf=False)
-    assert not (tmp_path / "utdf_phases.csv").exists()
+    expected_tables = NETWORK_TABLE_HEADERS.keys() | SIGNAL_TABLE_HEADERS.keys()
+    assert {path.name for path in tmp_path.iterdir()} == {f"{table}.csv" for table in expected_tables}
 
     tables = {
         name: pd.read_csv(tmp_path / f"{name}.csv", dtype=str, keep_default_na=False) for name in SIGNAL_TABLE_HEADERS
@@ -474,10 +466,6 @@ def test_utdf_to_gmns_exports_six_linked_signal_tables(tmp_path):
     )
     assert set(detectors[["link_id", "start_lane"]].itertuples(index=False, name=None)) <= exported_lanes
 
-    signal_json = (tmp_path / "signals.json").read_text(encoding="utf-8")
-    assert signal_json == (tmp_path / "signal.json").read_text(encoding="utf-8")
-    assert json.loads(signal_json) == net.network_signal_control
-
 
 def test_utdf_to_gmns_writes_empty_signal_tables_when_no_signals_exist(tmp_path):
     utdf_dict = _build_turn_bay_utdf_dict()
@@ -491,5 +479,4 @@ def test_utdf_to_gmns_writes_empty_signal_tables_when_no_signals_exist(tmp_path)
     assert net.utdf_to_gmns(output_dir=str(tmp_path), incl_utdf=False)
     for name, header in SIGNAL_TABLE_HEADERS.items():
         assert (tmp_path / f"{name}.csv").read_text(encoding="utf-8").splitlines() == [header]
-    for filename in ("signals.json", "signal.json"):
-        assert json.loads((tmp_path / filename).read_text(encoding="utf-8")) == {}
+    assert net.network_signal_control == {}
