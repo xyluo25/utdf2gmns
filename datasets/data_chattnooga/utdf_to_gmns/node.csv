@@ -1,0 +1,52 @@
+node_id,name,x_coord,y_coord,z_coord,node_type,ctrl_type,zone_id,parent_node_id,INTID,TYPE,X,Y,Z,DESCRIPTION,CBD,Inside Radius,Outside Radius,Roundabout Lanes,Circle Speed,INTID_base,TYPE_DESC,is_turn_bay_node,main_link_id
+1,,-85.16447464598933,35.049527055950406,0.0,External Node,,,,1,1,2218665,261695,0,,,,,,,0.0,External Node,False,
+2,,-85.1662850796407,35.04620260000186,0.0,Signalized,signal,,,2,0,2218123,260485,0,,,,,,,0.0,Signalized,False,
+3,,-85.16805575473296,35.046817884997914,0.0,External Node,,,,3,1,2217593,260709,0,,,,,,,0.0,External Node,False,
+4,,-85.15815033817577,35.043334590756956,0.0,Signalized,signal,,,4,0,2220558,259441,0,,,,,,,1.0,Signalized,False,
+6,,-85.15749890527556,35.04436761025218,0.0,External Node,,,,6,1,2220753,259817,0,,,,,,,0.0,External Node,False,
+7,,-85.15859463964277,35.04267246719171,0.0,External Node,,,,7,1,2220425,259200,0,,,,,,,0.0,External Node,False,
+8,,-85.15693769310609,35.04285653757236,0.0,Signalized,signal,,,8,0,2220921,259267,0,,,,,,,0.0,Signalized,False,
+9,,-85.1558920441088,35.04412582007064,0.0,External Node,,,,9,1,2221234,259729,0,,,,,,,0.0,External Node,False,
+10,,-85.15769935984692,35.041878469248964,0.0,External Node,,,,10,1,2220693,258911,0,,,,,,,0.0,External Node,False,
+11,,-85.15496675755963,35.042076240960824,0.0,Signalized,signal,,,11,0,2221511,258983,0,,,,,,,0.0,Signalized,False,
+12,,-85.15415828267834,35.043155944265244,0.0,External Node,,,,12,1,2221753,259376,0,,,,,,,0.0,External Node,False,
+13,,-85.15642995606761,35.04108171247013,0.0,External Node,,,,13,1,2221073,258621,0,,,,,,,0.0,External Node,False,
+14,,-85.16778141178172,35.043419377816896,0.0,External Node,,,,14,1,2217675,259472,0,,,,,,,0.0,External Node,False,
+15,,-85.14605120668297,35.038825507108825,0.0,External Node,,,,15,1,2224180,257800,0,,,,,,,0.0,External Node,False,
+16,,-85.15000950118645,35.04029569563617,0.0,Signalized,signal,,,16,0,2222995,258335,0,,,,,,,0.0,Signalized,False,
+17,,-85.14882338984923,35.04230395824785,0.0,External Node,,,,17,1,2223350,259066,0,,,,,,,0.0,External Node,False,
+18,,-85.1507278219002,35.03908139143229,0.0,External Node,,,,18,1,2222780,257893,0,,,,,,,0.0,External Node,False,
+19,,-85.15155945285356,35.04088922778246,0.0,Signalized,signal,,,19,0,2222531,258551,0,,,,,,,0.0,Signalized,False,
+20,,-85.15106162744868,35.04187276821733,0.0,External Node,,,,20,1,2222680,258909,0,,,,,,,0.0,External Node,False,
+21,,-85.15201049213266,35.04000184174026,0.0,External Node,,,,21,1,2222396,258228,0,,,,,,,0.0,External Node,False,
+22,,-85.15405813481385,35.04173004159407,0.0,Signalized,signal,,,22,0,2221783,258857,0,,,,,,,0.0,Signalized,False,
+23,,-85.15349686616585,35.04265039958749,0.0,External Node,,,,23,1,2221951,259192,0,,,,,,,0.0,External Node,False,
+24,,-85.15487996444959,35.04051571654109,0.0,External Node,,,,24,1,2221537,258415,0,,,,,,,0.0,External Node,False,
+25,,-85.16582039147124,35.04274640530259,0.0,External Node,,,,25,1,2218262,259227,0,,,,,,,0.0,External Node,False,
+33,,-85.16236296269967,35.04485657545937,0.0,Signalized,signal,,,33,0,2219297,259995,0,,,,,,,0.0,Signalized,False,
+58,,-85.15802004634784,35.047672729248646,0.0,External Node,,,,58,1,2220597,261020,0,,,,,,,0.0,External Node,False,
+11_22_bay_node,,-85.15449766578216,35.0418975109134,,Turn Bay,no_control,,,11_22_bay_node,,,,,,,,,,,,Turn Bay,True,11_22
+11_8_bay_node,,-85.15617009765589,35.04255265077677,,Turn Bay,no_control,,,11_8_bay_node,,,,,,,,,,,,Turn Bay,True,11_8
+13_11_bay_node,,-85.15575217729412,35.041542400540486,,Turn Bay,no_control,,,13_11_bay_node,,,,,,,,,,,,Turn Bay,True,13_11
+14_2_bay_node,,-85.1664742241219,35.04585079770074,,Turn Bay,no_control,,,14_2_bay_node,,,,,,,,,,,,Turn Bay,True,14_2
+15_16_bay_node,,-85.1495832524213,35.04013738707987,,Turn Bay,no_control,,,15_16_bay_node,,,,,,,,,,,,Turn Bay,True,15_16
+16_19_bay_node,,-85.15118088720844,35.04074426399149,,Turn Bay,no_control,,,16_19_bay_node,,,,,,,,,,,,Turn Bay,True,16_19
+17_16_bay_node,,-85.1494037552841,35.04132132780097,,Turn Bay,no_control,,,17_16_bay_node,,,,,,,,,,,,Turn Bay,True,17_16
+18_16_bay_node,,-85.1504844937218,35.03949273669502,,Turn Bay,no_control,,,18_16_bay_node,,,,,,,,,,,,Turn Bay,True,18_16
+19_16_bay_node,,-85.15084233802841,35.04061462225177,,Turn Bay,no_control,,,19_16_bay_node,,,,,,,,,,,,Turn Bay,True,19_16
+19_22_bay_node,,-85.15367164011943,35.041599989435326,,Turn Bay,no_control,,,19_22_bay_node,,,,,,,,,,,,Turn Bay,True,19_22
+1_2_bay_node,,-85.16614852797122,35.046453357437215,,Turn Bay,no_control,,,1_2_bay_node,,,,,,,,,,,,Turn Bay,True,1_2
+20_19_bay_node,,-85.15133477498772,35.04133312122498,,Turn Bay,no_control,,,20_19_bay_node,,,,,,,,,,,,Turn Bay,True,20_19
+22_19_bay_node,,-85.15194594059145,35.04101928648033,,Turn Bay,no_control,,,22_19_bay_node,,,,,,,,,,,,Turn Bay,True,22_19
+24_22_bay_node,,-85.15445620087567,35.041141869641116,,Turn Bay,no_control,,,24_22_bay_node,,,,,,,,,,,,Turn Bay,True,24_22
+25_33_bay_node,,-85.16296660170158,35.04448817216303,,Turn Bay,no_control,,,25_33_bay_node,,,,,,,,,,,,Turn Bay,True,25_33
+2_33_bay_node,,-85.16344207635402,35.045226931465685,,Turn Bay,no_control,,,2_33_bay_node,,,,,,,,,,,,Turn Bay,True,2_33
+33_2_bay_node,,-85.16586883861763,35.046059758980476,,Turn Bay,no_control,,,33_2_bay_node,,,,,,,,,,,,Turn Bay,True,33_2
+33_4_bay_node,,-85.15853266985972,35.04347273214436,,Turn Bay,no_control,,,33_4_bay_node,,,,,,,,,,,,Turn Bay,True,33_4
+3_2_bay_node,,-85.16682364060904,35.04638974612548,,Turn Bay,no_control,,,3_2_bay_node,,,,,,,,,,,,Turn Bay,True,3_2
+4_33_bay_node,,-85.16152180538381,35.04455268862448,,Turn Bay,no_control,,,4_33_bay_node,,,,,,,,,,,,Turn Bay,True,4_33
+58_33_bay_node,,-85.1606314937408,35.04597938527186,,Turn Bay,no_control,,,58_33_bay_node,,,,,,,,,,,,Turn Bay,True,58_33
+7_4_bay_node,,-85.15837632420855,35.042997814998664,,Turn Bay,no_control,,,7_4_bay_node,,,,,,,,,,,,Turn Bay,True,7_4
+8_11_bay_node,,-85.1557042422908,35.04236821779106,,Turn Bay,no_control,,,8_11_bay_node,,,,,,,,,,,,Turn Bay,True,8_11
+8_4_bay_node,,-85.15777376423905,35.043186138331315,,Turn Bay,no_control,,,8_4_bay_node,,,,,,,,,,,,Turn Bay,True,8_4
+9_8_bay_node,,-85.15610382270052,35.04386875233065,,Turn Bay,no_control,,,9_8_bay_node,,,,,,,,,,,,Turn Bay,True,9_8
